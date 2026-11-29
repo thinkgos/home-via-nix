@@ -13,7 +13,7 @@
     ./git/git.nix
     ./ansible.nix
     ./tldr.nix
-    ./terminal.nix
+    ./terminal/terminal.nix
   ];
 
   home.sessionVariables = {
