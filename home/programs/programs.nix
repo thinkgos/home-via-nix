@@ -13,6 +13,7 @@
     ./git/git.nix
     ./ansible.nix
     ./tldr.nix
+    ./terminal.nix
   ];
 
   home.sessionVariables = {
@@ -20,16 +21,15 @@
   };
 
   home.packages = with pkgs; [
+    _7zz # 7-zip archiver utility
     resvg # svg rendering
     poppler # pdf rendering
-    _7zz # 7-zip archiver utility
     ueberzugpp # hack image for terminal emulators
     go-task # 任务管理器
     aria2 # 高速下载工具
     tesseract # ocr工具
     wttrbar # 天气栏
     grex # 生成正则表达式
-    boring # ssh tunnel manager https://github.com/alebeck/boring
 
     ohshell # ohshell
   ];
