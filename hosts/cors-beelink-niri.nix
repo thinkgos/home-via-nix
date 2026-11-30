@@ -31,6 +31,6 @@ lib.recursiveUpdate (import ./preset.nix { inherit lib pkgs; }) {
     "go"
     "rust"
     "python"
-    "cpp"
+    # "cpp"
   ];
 }
