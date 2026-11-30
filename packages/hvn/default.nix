@@ -59,7 +59,6 @@ pkgs.symlinkJoin {
         slurp
         grim
         satty
-        wayscrollshot
         wl-clipboard
         tesseract
       ];

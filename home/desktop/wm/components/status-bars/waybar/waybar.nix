@@ -471,8 +471,6 @@
             "screenshot-window-annotate" = "${pkgs.hvn}/bin/hvn-screen -m window-annotate";
             "screenshot-fullscreen-annotate" = "${pkgs.hvn}/bin/hvn-screen -m fullscreen-annotate";
             "screenshot-region-annotate" = "${pkgs.hvn}/bin/hvn-screen -m region-annotate";
-            "screenshot-scroll" = "${pkgs.hvn}/bin/hvn-screen -m scroll";
-            "screenshot-scroll-preview" = "${pkgs.hvn}/bin/hvn-screen -m scroll-preview";
           };
         };
       }

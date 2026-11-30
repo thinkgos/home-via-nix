@@ -34,10 +34,6 @@
       url = "github:thinkgos/goup-rs";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    wayscrollshot = {
-      url = "github:jswysnemc/wayscrollshot";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     CCometixLine = {
       # url = "github:Haleclipse/CCometixLine";
       url = "github:thinkgos/CCometixLine";

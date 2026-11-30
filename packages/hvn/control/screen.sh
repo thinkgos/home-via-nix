@@ -108,15 +108,6 @@ region-annotate)
 	grim -g "$region" - |
 		satty --filename - --output-filename "$file" --copy-command wl-copy --actions-on-enter "save-to-clipboard,save-to-file,exit" || do_error "截图"
 	;;
-scroll)
-	# 滚动截图
-	# BUG: 无预览窗口时, 无法停止!
-	wayscrollshot --no-preview
-	;;
-scroll-preview)
-	# 滚动截图 - 带预览窗口
-	wayscrollshot
-	;;
 *)
 	echo "不支持的模式: $MODE"
 	usage

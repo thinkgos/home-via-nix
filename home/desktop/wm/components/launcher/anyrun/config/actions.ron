@@ -148,19 +148,5 @@ Config(
       icon: "web-browser",
       confirm: false,
     ),
-    (
-      title: "🎞️ Scroll Screenshot",
-      command: "hvn-screen -m scroll",
-      description: "滚动截图",
-      icon: "web-browser",
-      confirm: false,
-    ),
-    (
-      title: "🎞️ Scroll Screenshot Preview🔍",
-      command: "hvn-screen -m scroll-preview",
-      description: "滚动截图并预览",
-      icon: "web-browser",
-      confirm: false,
-    ),
   ],
 )

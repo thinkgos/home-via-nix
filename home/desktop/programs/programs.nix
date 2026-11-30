@@ -38,7 +38,6 @@
     digikam # 图片管理
     localsend # 局域网文件传输工具
     drawy # 画布工具
-    wayscrollshot # 滚动截图工具
     cage # wayland的kiosk
     wooz # 缩放/放大镜工具
     freerdp # rdp远程桌面
