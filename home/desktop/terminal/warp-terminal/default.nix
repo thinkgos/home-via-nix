@@ -7,7 +7,6 @@
 {
   # https://www.warp.dev/terminal
   # https://nix-community.github.io/home-manager/options/home-manager/programs/warp-terminal.html
-  # TODO: ...
   programs.warp-terminal = {
     enable = true;
     enableMcpIntegration = false;
@@ -35,6 +34,6 @@
     # https://docs.warp.dev/terminal/settings/all-settings/
     settings = import ./settings { inherit config lib pkgs; };
     # https://docs.warp.dev/terminal/entry/yaml-workflows/
-    workflows = import ./workflows.nix { inherit config lib pkgs; };
+    workflows = import ./workflows { inherit config lib pkgs; };
   };
 }
