@@ -69,11 +69,12 @@
     ];
     deny = [ ];
   };
-  statusLine = {
-    type = "command";
-    command = "ccometixline";
-    padding = 0;
-  };
+  # See @home/programs/git/worktrunk.nix statusLine.
+  # statusLine = {
+  #   type = "command";
+  #   command = "${pkgs.worktrunk}/bin/wt list statusline -v --format=claude-code";
+  #   padding = 0;
+  # };
   enabledPlugins = {
     "claude-md-management@claude-plugins-official" = true;
     "code-simplifier@claude-plugins-official" = true;

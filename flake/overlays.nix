@@ -20,7 +20,6 @@ in
       lan-mouse = inputs.lan-mouse.packages.${system}.default;
       kache = inputs.kache.packages.${system}.default;
       goup-rs = inputs.goup-rs.packages.${system}.default;
-      CCometixLine = inputs.CCometixLine.packages.${system}.default;
     })
 
     # hyprland
