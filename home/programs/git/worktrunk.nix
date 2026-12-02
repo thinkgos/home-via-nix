@@ -7,6 +7,7 @@
 {
   # git worktree 管理
   # https://nix-community.github.io/home-manager/options/home-manager/programs/worktrunk.html
+  # https://worktrunk.dev/
   programs.worktrunk = {
     enable = true;
     enableZshIntegration = true;
