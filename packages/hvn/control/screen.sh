@@ -95,18 +95,18 @@ window-annotate)
 	# 窗口截图标注
 	wl-active-window |
 		grim -g - - |
-		satty --filename - --output-filename "$file" --copy-command wl-copy --actions-on-enter "save-to-clipboard,save-to-file,exit" || do_error "截图"
+		satty --filename - --output-filename "$file" || do_error "截图"
 	;;
 fullscreen-annotate)
 	# 全屏截图标注
 	grim - |
-		satty --filename - --output-filename "$file" --copy-command wl-copy --actions-on-enter "save-to-clipboard,save-to-file,exit" || do_error "截图"
+		satty --filename - --output-filename "$file" || do_error "截图"
 	;;
 region-annotate)
 	# 选框截图标注
 	region=$(slurp -w 1 -c '#ff0000ff') || do_error "截图"
 	grim -g "$region" - |
-		satty --filename - --output-filename "$file" --copy-command wl-copy --actions-on-enter "save-to-clipboard,save-to-file,exit" || do_error "截图"
+		satty --filename - --output-filename "$file" || do_error "截图"
 	;;
 *)
 	echo "不支持的模式: $MODE"
