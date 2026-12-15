@@ -31,12 +31,15 @@
 ├── home/                     # Home Manager 主配置目录
 │   ├── default.nix           # 基础配置，导入各模块，可选 graphical
 │   ├── accounts.nix          # 账户配置
-│   ├── assets.nix            # 资源配置
-│   ├── autostart.nix         # 自启动配置
-│   ├── password-store.nix    # 密码存储配置
+│   ├── home-manager.nix      # Home Manager 自我安装与管理
+│   ├── nixpkgs.nix           # Nixpkgs 配置（unfree 包白名单）
 │   ├── systemd.nix           # 用户会话 PATH 和环境变量
 │   ├── fonts/                # 字体配置（fonts.nix，Nerd Fonts 和 CJK 支持）
-│   ├── ai/                   # CLI AI 工具模块（claude、codex、deepseek、herdr、mcp 等）
+│   ├── xdg/                  # XDG 配置
+│   │   ├── xdg.nix           # XDG 入口配置（mime、userDirs、systemDirs）
+│   │   ├── assets.nix        # 资源配置
+│   │   └── autostart.nix     # 自启动配置
+│   ├── ai/                   # CLI AI 工具模块（claude、codex、deepseek、opencode、herdr、mcp 等）
 │   ├── desktop/              # 桌面系统模块
 │   │   ├── desktop.nix       # 桌面入口，导入 wm/、terminal/、editor/、programs/ 等
 │   │   ├── editor/           # 图形编辑器（zed 等）
@@ -61,7 +64,7 @@
 │   ├── devtools/             # 开发工具模块（go、rust、python、cpp）
 │   ├── editor/               # 终端编辑器（neovim、vim）
 │   ├── fun/                  # 娱乐工具
-│   ├── programs/             # CLI 工具（git、ansible、starship、zellij、nix、tldr 等）
+│   ├── programs/             # CLI 工具（git、ansible、starship、zellij、nix、tldr、password-store 等）
 │   └── shell/                # Shell 配置（zsh、nushell、templates）
 ├── roles/                    # Ansible roles
 │   ├── system/               # 系统包角色
@@ -190,7 +193,7 @@
 
 ## 注意事项
 
-- Home Manager `stateVersion` 设置为 "26.05"。更新前请阅读发行说明。
+- Home Manager `stateVersion` 设置为 "26.11"。更新前请阅读发行说明。
 - 图形配置依赖于 `targets.genericLinux` 和 `xdg.enable`。
 - 某些商业软件（Chrome、VirtualBox、VSCode、Wireshark）必须手动安装（见 `docs/system/manual-install.md`）。
 - 注释的标点使用英文半角符号(如 `,` `.` `:` `;` `(` `)`), 避免使用全角标点(如 `，` `。` `：` `（` `）`)。
