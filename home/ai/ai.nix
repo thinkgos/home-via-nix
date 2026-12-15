@@ -10,6 +10,7 @@
     ./claude
     ./codex
     ./deepseek
+    ./opencode
     ./herdr
   ];
 

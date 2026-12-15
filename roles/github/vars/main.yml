@@ -83,10 +83,3 @@ github_apps:
     package_name: "cc-switch"
     debian_pattern: "CC-Switch-v__VERSION__-Linux-x86_64.deb"
     redhat_pattern: "CC-Switch-v__VERSION__-Linux-x86_64.rpm"
-
-  - name: "opencode"
-    description: "code agent"
-    repo: "anomalyco/opencode"
-    version: 2.5.1
-    binary_name: "opencode"
-    binary_pattern: "opencode-linux-x64.tar.gz"
