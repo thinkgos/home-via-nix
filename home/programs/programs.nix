@@ -6,6 +6,7 @@
 }:
 {
   imports = [
+    ./password-store.nix
     ./system.nix
     ./nix.nix
     ./zellij/zellij.nix

@@ -6,6 +6,24 @@
   ...
 }:
 {
+  imports = [
+    ./nixpkgs.nix
+    ./xdg/xdg.nix
+    ./systemd.nix
+    ./accounts.nix
+    ./home-manager.nix
+    ./fonts/fonts.nix
+    ./shell/shell.nix
+    ./editor/editor.nix
+    ./devtools/devtools.nix
+    ./programs/programs.nix
+    ./fun/fun.nix
+    ./ai/ai.nix
+  ]
+  ++ (lib.optionals (customize.desktop != null)) [
+    ./desktop/desktop.nix
+  ];
+
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
   home.username = customize.username;
@@ -28,67 +46,9 @@
     options = "--delete-older-than 3d";
   };
 
-  imports = [
-    ./systemd.nix
-    ./fonts/fonts.nix
-    ./autostart.nix
-    ./password-store.nix
-    ./accounts.nix
-    ./assets.nix
-    ./shell/shell.nix
-    ./editor/editor.nix
-    ./devtools/devtools.nix
-    ./programs/programs.nix
-    ./fun/fun.nix
-    ./ai/ai.nix
-  ]
-  ++ (lib.optionals (customize.desktop != null)) [
-    ./desktop/desktop.nix
-  ];
-
   targets.genericLinux = {
     enable = true;
     gpu.enable = true;
-  };
-
-  xdg = {
-    enable = true;
-    mime.enable = true;
-    # add to XDG_DATA_DIRS
-    systemDirs.data = [
-      "/var/lib/flatpak/exports/share"
-      "$HOME/.local/share/flatpak/exports/share"
-    ];
-    userDirs = {
-      enable = true;
-      createDirectories = true;
-      setSessionVariables = false;
-      desktop = "${config.home.homeDirectory}/Desktop";
-      documents = "${config.home.homeDirectory}/Documents";
-      download = "${config.home.homeDirectory}/Downloads";
-      music = "${config.home.homeDirectory}/Music";
-      pictures = "${config.home.homeDirectory}/Pictures";
-      projects = "${config.home.homeDirectory}/Projects";
-      publicShare = "${config.home.homeDirectory}/Public";
-      templates = "${config.home.homeDirectory}/Templates";
-      videos = "${config.home.homeDirectory}/Videos";
-      extraConfig = {
-        program = "${config.home.homeDirectory}/Programs";
-        tmp = "${config.home.homeDirectory}/Tmp";
-        screenshots = "${config.home.homeDirectory}/Pictures/screenshots";
-      };
-    };
-  };
-
-  nixpkgs.config = {
-    allowUnfreePredicate =
-      pkg:
-      builtins.elem (lib.getName pkg) [
-        "sublimetext4"
-        "albert"
-        "claude-code"
-        "rtk"
-      ];
   };
 
   # The home.packages option allows you to install Nix packages into your
@@ -146,11 +106,6 @@
     "$HOME/.nix-profile/bin"
     "$HOME/.local/bin"
   ];
-
-  programs = {
-    # Let Home Manager install and manage itself.
-    home-manager.enable = true;
-  };
 
   # activation phase
   # Create TMPDIR if it doesn't exist
