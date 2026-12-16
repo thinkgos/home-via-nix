@@ -1,6 +1,6 @@
 { config, lib, ... }:
 let
-  sources = import ../../npins;
+  sources = import ../npins;
 in
 final: prev: {
   ghostty-cursor-shaders = sources.ghostty-cursor-shaders;

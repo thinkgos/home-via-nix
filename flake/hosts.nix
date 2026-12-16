@@ -12,7 +12,7 @@ let
       inherit pkgs;
       modules = [
         ../home
-        (import ./overlays.nix {
+        (import ../overlays {
           inherit
             config
             lib

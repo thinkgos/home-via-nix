@@ -1,6 +1,6 @@
 { config, lib, ... }:
 final: prev:
-import ../../packages {
+import ../packages {
   inherit config lib;
   pkgs = final;
 }

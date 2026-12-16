@@ -18,8 +18,7 @@
 ├── upgrade.sh                # 配置升级脚本
 ├── flake.nix                 # Home Manager 主配置入口点
 ├── flake/                    # Flake 辅助模块
-│   ├── hosts.nix             # mkHome 函数及主机配置入口
-│   └── overlays.nix          # Nixpkgs overlays
+│   └── hosts.nix             # mkHome 函数及主机配置入口
 ├── hosts/                    # 主机特定配置（按窗口管理器拆分）
 │   ├── preset.nix            # 预设配置（theme/icon/cursor/desktop/apps/lang/defaults）
 │   ├── thinkgo-laptop-hyprland.nix # thinkgo-laptop + Hyprland 主机配置
@@ -74,6 +73,10 @@
 │   ├── npm/                  # npm 全局包角色（通过 npm 安装）
 │   └── unfree/               # 商业/非自由软件角色（脚本/URL 安装）
 ├── overlays/                 # Nixpkgs overlays
+│   ├── default.nix           # overlays 入口, 组装 nixpkgs.overlays 列表 (niri/packages/npins/nixpkgs)
+│   ├── nixpkgs.nix           # flake inputs 包 overlay (phonto/anyrun/hyprland/niri 等)
+│   ├── npins.nix             # npins 依赖 overlay (ghostty-cursor-shaders 等)
+│   └── packages.nix          # 自定义包 overlay (packages/, ohlib/ohshell 等)
 ├── packages/                 # Nix 包（hvn、ohlib、ohshell、home-assets）
 ├── npins/                    # Nix pins 依赖管理
 ├── scripts/                  # 系统脚本
