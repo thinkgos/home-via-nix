@@ -104,14 +104,13 @@ tooltip label {
   background-color: alpha(@surface0, 0.45);
   transition: all 0.35s cubic-bezier(.55,-0.68,.48,1.682); /* 回弹缓动, hover 有动态感 */
 }
+/* hover/active 不改垂直 margin: 改 margin 会改变按钮外框高度, 只有 2 个工作区时 hover 会让 bar 变矮 */
 #workspaces button:hover {
-  margin: 6px 1px;
   padding: 0px 8px;
   border-radius: 10px;
   background-color: alpha(@surface1, 0.9);
 }
 #workspaces button.active {
-  margin: 6px 1px;
   padding-left: 7px;
   padding-right: 7px;
   border-radius: 10px;
