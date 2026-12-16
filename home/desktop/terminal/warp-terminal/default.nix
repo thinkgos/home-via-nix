@@ -10,7 +10,7 @@
   programs.warp-terminal = {
     enable = true;
     enableMcpIntegration = false;
-    package = pkgs.warp-terminal.override { waylandSupport = true; };
+    package = pkgs.warp-terminal;
     # https://docs.warp.dev/agents/inference/custom-routers/
     # https://docs.warp.dev/agents/inference/model-choice/
     customModelRouters = { };

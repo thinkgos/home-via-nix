@@ -20,6 +20,7 @@ in
       lan-mouse = inputs.lan-mouse.packages.${system}.default;
       kache = inputs.kache.packages.${system}.default;
       goup-rs = inputs.goup-rs.packages.${system}.default;
+      warp-terminal = prev.warp-terminal.override { waylandSupport = true; };
     })
 
     # hyprland
