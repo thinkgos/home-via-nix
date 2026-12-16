@@ -21,8 +21,8 @@
         passthrough = true;
         position = "top";
         mode = "dock";
-        height = 32;
-        spacing = 8;
+        height = 28;
+        spacing = 5;
         # margin = "0";
 
         modules-left =
@@ -268,8 +268,8 @@
         idle_inhibitor = {
           format = "{icon}";
           format-icons = {
-            activated = "☕️";
-            deactivated = "🫗";
+            activated = "󰅶"; # ☕️
+            deactivated = "󰽥"; # 🫗
           };
         };
         # 网络 ✅

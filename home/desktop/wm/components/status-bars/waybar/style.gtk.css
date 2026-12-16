@@ -62,6 +62,7 @@ tooltip label {
   color: @overlay2;
   box-shadow: none;
   text-shadow: none;
+  margin: 1px;
   padding: 0px 2px;
   border-radius: 10px;
   animation: gradient_f 20s ease-in infinite;
@@ -72,7 +73,7 @@ tooltip label {
 #workspaces button:hover {
 	color: @peach;
 	background-color: @surface1;
- 	padding: 0px 6px;
+ 	padding: 0px 5px;
 	border-radius: 10px;
   animation: gradient_f 20s ease-in infinite;
   transition: all 0.3s cubic-bezier(.55,-0.68,.48,1.682);
@@ -87,11 +88,34 @@ tooltip label {
 #workspaces button.active {
 	color: @mauve;
 	background-color: @surface2;
+	border-radius: 10px;
+  padding-left: 5px;
+  padding-right: 5px;
+	animation: gradient_f 20s ease-in infinite;
+	transition: all 0.3s cubic-bezier(.55,-0.68,.48,1.682);
+}
+
+/* 工作区按钮: 胶囊态 (圆角大于半高 -> 端头全圆), hover 动态膨胀 + 变亮 ✅ */
+#workspaces button {
+  margin: 7px 1px;
+  min-width: 0;
+  padding: 0px 4px;
   border-radius: 10px;
-  padding-left: 8px;
-  padding-right: 8px;
-  animation: gradient_f 20s ease-in infinite;
-  transition: all 0.3s cubic-bezier(.55,-0.68,.48,1.682);
+  background-color: alpha(@surface0, 0.45);
+  transition: all 0.35s cubic-bezier(.55,-0.68,.48,1.682); /* 回弹缓动, hover 有动态感 */
+}
+#workspaces button:hover {
+  margin: 6px 1px;
+  padding: 0px 8px;
+  border-radius: 10px;
+  background-color: alpha(@surface1, 0.9);
+}
+#workspaces button.active {
+  margin: 6px 1px;
+  padding-left: 7px;
+  padding-right: 7px;
+  border-radius: 10px;
+  background-color: @surface2;
 }
 
 #workspaces button.urgent {
@@ -100,14 +124,14 @@ tooltip label {
 }
 
 #windowcount {
-  background-color: @surface1;   
-  color: @mauve;         
+  background-color: @surface1;
+  color: @mauve;
   padding-left: 5px;
   padding-right: 5px;
   margin: 4px 0px;
-  border-radius: 10px;       
+  border-radius: 10px;
   font-weight: bold;
-  transition: all 0.3s ease;   
+  transition: all 0.3s ease;
 }
 
 #windowcount:hover {
@@ -171,7 +195,7 @@ tooltip label {
 #custom-weather.clearNight,
 #custom-weather.cloudyFoggyDay,
 #custom-weather.cloudyFoggyNight,
-#custom-weather.default, 
+#custom-weather.default,
 #custom-weather.rainyDay,
 #custom-weather.rainyNight,
 #custom-weather.severe,
@@ -179,7 +203,7 @@ tooltip label {
 #custom-weather.snowyIcyNight,
 #custom-weather.sunnyDay {
   opacity: 1;
-  padding: 5px;
+  padding: 0px 5px;
 }
 
 #idle_inhibitor {
@@ -238,7 +262,7 @@ tooltip label {
 
 #bluetooth.disabled,
 #bluetooth.off {
-    color: @overlay0; 
+    color: @overlay0;
 }
 
 #clock,
