@@ -14,8 +14,6 @@
       ${builtins.readFile ./templates/go}
       ${builtins.readFile ./templates/cargo}
       ${builtins.readFile ./templates/goup}
-      source "${config.xdg.configHome}/zsh/.zshrc-credentials"
-      ${builtins.readFile ./templates/ai}
     '';
 
     setOptions = [ "no_nomatch" ];
@@ -41,6 +39,12 @@
         if [[ "$TERM" == "xterm-ghostty" ]] && ! infocmp "$TERM" >/dev/null 2>&1; then
         export TERM=xterm-256color
         fi
+
+        _load_profile_ai() {
+          source "${config.xdg.configHome}/zsh/.zshrc-credentials"
+          source "${config.xdg.configHome}/zsh/.zshrc-ai"
+        }
+        add-zsh-hook precmd _load_profile_ai
       '')
       # (lib.mkOrder 2000 "zprof") # 测试
     ];
@@ -80,6 +84,11 @@
   };
   # 创建环境变量配置文件，如果不存在
   home.activation.create-zshrc-credentials = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    file=${config.xdg.configHome}/zsh/.zshrc-ai
+    cat <<'EOF' > "$file"
+    ${builtins.readFile ./templates/ai}
+    EOF
+
     file=${config.xdg.configHome}/zsh/.zshrc-credentials
     if [ ! -f "$file" ]; then
       mkdir -p "$(dirname "$file")"
