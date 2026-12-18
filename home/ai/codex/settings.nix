@@ -5,13 +5,21 @@
   ...
 }:
 {
+  # https://learn.chatgpt.com/zh-Hans/docs/config-file/config-reference
+
   sandbox_mode = "workspace-write";
   model_providers = {
     mimo = {
       name = "Xiaomi MiMo";
-      base_url = "https://token-plan-cn.xiaomimimo.com/v1";
+      base_url = "https://api.xiaomimimo.com/v1";
       wire_api = "responses";
       env_key = "AI_MIMO_API_KEY";
+    };
+    mimo-tp = {
+      name = "Xiaomi MiMo Token Plan";
+      base_url = "https://token-plan-cn.xiaomimimo.com/v1";
+      wire_api = "responses";
+      env_key = "AI_MIMO_TP_API_KEY";
     };
     deepseek = {
       name = "DeepSeek";
@@ -22,9 +30,27 @@
   };
   # Extra settings used only when sandbox_mode = "workspace-write".
   sandbox_workspace_write = {
-    network_access = true;
-    exclude_tmpdir_env_var = false;
-    exclude_slash_tmp = false;
+    network_access = true; # 允许出站网络访问
+    exclude_tmpdir_env_var = false; # 允许写 $TMPDIR
+    exclude_slash_tmp = false; # 允许写 /tmp
+    # writable_roots = []; # 额外允许写入的根目录
+  };
+  tui = {
+    status_line = [
+      "model-with-reasoning"
+      "current-dir"
+      "context-usage"
+      "used-tokens"
+      "five-hour-limit"
+      "weekly-limit"
+    ];
+    terminal_title = [
+      "project"
+      "git-branch"
+      "status"
+      "thread"
+      "task-progress"
+    ];
   };
   desktop = {
     # General
@@ -72,6 +98,7 @@
   };
   features = {
     local_thread_store_compression = true;
+    standalone_web_search = true;
     plugins = true;
   };
 }

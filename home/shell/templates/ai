@@ -14,6 +14,11 @@ claude)
 	;;
 mimo)
 	AI_CLAUDE_API_KEY="$AI_MIMO_API_KEY"
+	AI_CLAUDE_BASE_URL="${AI_CLAUDE_BASE_URL:-https://api.xiaomimimo.com/anthropic}"
+	AI_CLAUDE_MODEL="${AI_CLAUDE_MODEL:-mimo-v2.6-pro[1m]}"
+	;;
+mimo-tp)
+	AI_CLAUDE_API_KEY="$AI_MIMO_TP_API_KEY"
 	AI_CLAUDE_BASE_URL="${AI_CLAUDE_BASE_URL:-https://token-plan-cn.xiaomimimo.com/anthropic}"
 	AI_CLAUDE_MODEL="${AI_CLAUDE_MODEL:-mimo-v2.6-pro[1m]}"
 	;;
