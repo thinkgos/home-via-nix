@@ -32,10 +32,10 @@ nvidia)
 	AI_CLAUDE_BASE_URL="${AI_CLAUDE_BASE_URL:-https://integrate.api.nvidia.com}"
 	AI_CLAUDE_MODEL="${AI_CLAUDE_MODEL:-deepseek-ai/deepseek-v4-flash[1m]}"
 	;;
-dsh)
-	AI_CLAUDE_API_KEY="$AI_DSH_API_KEY"
+custom)
+	AI_CLAUDE_API_KEY="$AI_CUSTOM_API_KEY"
 	AI_CLAUDE_BASE_URL="${AI_CLAUDE_BASE_URL:-http://127.0.0.1:9346}"
-	AI_CLAUDE_MODEL="${AI_CLAUDE_MODEL:-workbuddy/deepseek-v4.1-flash}"
+	AI_CLAUDE_MODEL="${AI_CLAUDE_MODEL:-cn:deepseek-v4.1-flash}"
 	;;
 esac
 
