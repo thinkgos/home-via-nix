@@ -12,7 +12,7 @@
       hooks = [
         {
           type = "command";
-          command = "${pkgs.rtk}/bin/rtk hook claude";
+          command = "${pkgs.rtk}/bin/rtk hook codex";
           timeout = 30;
           statusMessage = "Running rtk command";
         }

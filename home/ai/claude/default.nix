@@ -14,7 +14,7 @@
     # configDir = "${config.home.homeDirectory}/.claude";
     # 自定义output styles
     outputStyles = { };
-    settings = import ./settings.nix { inherit config lib pkgs; };
+    settings = import ./settings { inherit config lib pkgs; };
     plugins = import ./plugins.nix { inherit config lib pkgs; };
     lspServers = import ./lsp-servers.nix { inherit config lib pkgs; };
     mcpServers = import ./mcp-servers.nix { inherit config lib pkgs; };
