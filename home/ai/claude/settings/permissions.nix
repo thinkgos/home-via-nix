@@ -27,6 +27,7 @@
     "Bash(git diff *)"
     "Bash(git show *)"
     "Bash(git branch *)"
+    "Bash(git commit *)"
     "WebSearch"
 
     # mcp
@@ -42,7 +43,6 @@
     "mcp__plugin_hm_codegraph__codegraph_status"
   ];
   ask = [
-    "Bash(git commit *)"
     "Bash(git tag *)"
     "Bash(git push *)"
   ];

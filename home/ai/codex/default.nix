@@ -15,7 +15,7 @@
     plugins = import ./plugins.nix { inherit config lib pkgs; };
     #  https://github.com/openai/codex/blob/main/codex-rs/config.md
     mutableSettings = true;
-    settings = import ./settings.nix { inherit config lib pkgs; };
+    settings = import ./settings { inherit config lib pkgs; };
     profiles = import ./profiles.nix { inherit config lib pkgs; };
     # 全局上下文
     # context = ""; # CODEX_HOME/AGENTS.md

@@ -1,0 +1,27 @@
+
+prefix_rule(
+   pattern = [[
+    "ls",
+    "tree",
+    "read",
+    "env",
+    "find",
+    "diff",
+    "grep",
+    "rg",
+    "wc",
+    "date",
+    "echo",
+    "cat",
+    "mkdir",
+    "head",
+    "tail",
+    "sort",
+    "tr",
+    "curl",
+    "ast-grep",
+    "codegraph",
+    "rtk",
+   ]],
+   decision = "allow",
+)
