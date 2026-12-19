@@ -7,7 +7,6 @@
 {
   # https://learn.chatgpt.com/zh-Hans/docs/config-file/config-reference
 
-  sandbox_mode = "workspace-write";
   model_providers = {
     mimo = {
       name = "Xiaomi MiMo";
@@ -28,30 +27,42 @@
       env_key = "AI_DEEPSEEK_API_KEY";
     };
   };
+  approval_policy = "on-request";
+  approvals_reviewer = "user";
+  web_search = "disabled";
+  # sandbox_mode = "workspace-write";
   # Extra settings used only when sandbox_mode = "workspace-write".
   sandbox_workspace_write = {
     network_access = true; # 允许出站网络访问
-    exclude_tmpdir_env_var = false; # 允许写 $TMPDIR
-    exclude_slash_tmp = false; # 允许写 /tmp
+    exclude_tmpdir_env_var = false; # 不允许写 $TMPDIR
+    exclude_slash_tmp = false; # 不允许写 /tmp
     # writable_roots = []; # 额外允许写入的根目录
   };
   tui = {
     status_line = [
       "model-with-reasoning"
-      "current-dir"
+      "project-name"
+      "git-branch"
+      "branch-changes"
+      "approval-mode"
+      "task-progress"
+      "provider"
       "context-usage"
+      "total-input-tokens"
+      "total-output-tokens"
       "used-tokens"
-      "five-hour-limit"
-      "weekly-limit"
     ];
     terminal_title = [
-      "project"
-      "git-branch"
+      "project-name"
       "status"
-      "thread"
-      "task-progress"
+      "run-state"
     ];
   };
+  # 托管的自动审查要求
+  # auto_review = {
+  #   ignore_rules = [ ];
+  #   required_on_models = [ ];
+  # };
   desktop = {
     # General
     localeOverride = "en-US";

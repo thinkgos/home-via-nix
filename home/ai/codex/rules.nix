@@ -5,5 +5,5 @@
   ...
 }:
 {
-
+  rtk = ./rules/rtk.rules;
 }
