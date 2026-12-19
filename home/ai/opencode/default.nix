@@ -18,7 +18,7 @@
     mutableSettings = false;
     # cli特殊配置, 位于 $XDG_CONFIG_HOME/opencode/cli.json.
     # https://opencode.ai/docs/cli/config
-    cli = { };
+    cli = import ./cli.nix { inherit config lib pkgs; };
     # tui特殊配置(已弃用), 位于 $XDG_CONFIG_HOME/opencode/tui.json.
     # https://opencode.ai/docs/tui#configure
     tui = { };
@@ -33,7 +33,7 @@
     themes = import ./themes.nix { inherit config lib pkgs; };
     # 自定义settings, 位于 $XDG_CONFIG_HOME/opencode/opencode.json
     # https://opencode.ai/docs/config/
-    settings = import ./settings.nix { inherit config lib pkgs; };
+    settings = import ./settings { inherit config lib pkgs; };
     # 全局上下文, 位于 $XDG_CONFIG_HOME/opencode/AGENTS.md.
     context = "";
     # 自定义agents, 位于 $XDG_CONFIG_HOME/opencode/agents/
