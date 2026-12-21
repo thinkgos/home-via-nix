@@ -1,17 +1,595 @@
 
+# Git execpolicy 规则.
+# 原则: 只读或本地可回溯的操作 allow, 会改变远端状态, 破坏工作区/历史, 改写仓库配置的操作 prompt.
+# 说明: 每条规则同时登记 `git` 与 `rtk git` 两种前缀.
+# 限制: prefix_rule 只按 token 前缀匹配, 无法越过 `-C <path>`, `-c key=value` 等带参全局选项,
+#       也无法区分 `git config <key>` (读取) 与 `git config <key> <value>` (写入), 这类命令回落到默认策略.
+# 验证: codex execpolicy check --rules ~/.codex/rules/git.rules git status
+
+# 只读与本地可回溯的操作 (allow)
+
+# 只读查询: 不修改工作区, 索引与对象库.
 prefix_rule(
-  pattern = ["rtk", "git", ["status", "diff", "log", "show", "branch", "add", "commit", "pull", "fetch"]],
+  pattern = [
+    "git",
+    [
+      "status",
+      "diff",
+      "log",
+      "show",
+      "blame",
+      "annotate",
+      "grep",
+      "shortlog",
+      "describe",
+      "rev-parse",
+      "rev-list",
+      "ls-files",
+      "ls-tree",
+      "ls-remote",
+      "cat-file",
+      "name-rev",
+      "merge-base",
+      "cherry",
+      "show-branch",
+      "whatchanged",
+      "count-objects",
+      "fsck",
+      "show-ref",
+      "for-each-ref",
+      "check-ignore",
+      "check-attr",
+      "check-ref-format",
+      "diff-tree",
+      "diff-index",
+      "diff-files",
+      "range-diff",
+      "verify-commit",
+      "verify-tag",
+      "version",
+      "help",
+      "var",
+      "column",
+      "interpret-trailers",
+      "stripspace",
+    ],
+  ],
   decision = "allow",
 )
 prefix_rule(
-  pattern = ["git", ["status", "diff", "log", "show", "branch", "add", "commit", "pull", "fetch"]],
+  pattern = [
+    "rtk",
+    "git",
+    [
+      "status",
+      "diff",
+      "log",
+      "show",
+      "blame",
+      "annotate",
+      "grep",
+      "shortlog",
+      "describe",
+      "rev-parse",
+      "rev-list",
+      "ls-files",
+      "ls-tree",
+      "ls-remote",
+      "cat-file",
+      "name-rev",
+      "merge-base",
+      "cherry",
+      "show-branch",
+      "whatchanged",
+      "count-objects",
+      "fsck",
+      "show-ref",
+      "for-each-ref",
+      "check-ignore",
+      "check-attr",
+      "check-ref-format",
+      "diff-tree",
+      "diff-index",
+      "diff-files",
+      "range-diff",
+      "verify-commit",
+      "verify-tag",
+      "version",
+      "help",
+      "var",
+      "column",
+      "interpret-trailers",
+      "stripspace",
+    ],
+  ],
+  decision = "allow",
+)
+
+# git remote 的只读形式.
+prefix_rule(
+  pattern = ["git", "remote", ["-v", "-vv", "show", "get-url"]],
+  decision = "allow",
+  match = [["git", "remote", "-v"], "git remote get-url origin"],
+  not_match = [["git", "remote", "add", "origin", "url"]],
+)
+prefix_rule(
+  pattern = ["rtk", "git", "remote", ["-v", "-vv", "show", "get-url"]],
+  decision = "allow",
+  match = [["rtk", "git", "remote", "-v"], "rtk git remote get-url origin"],
+  not_match = [["rtk", "git", "remote", "add", "origin", "url"]],
+)
+
+# git config 的只读形式.
+prefix_rule(
+  pattern = [
+    "git",
+    "config",
+    [
+      "--get",
+      "--get-all",
+      "--get-regexp",
+      "--list",
+      "-l",
+      "--show-origin",
+      "--show-scope",
+      "get",
+      "list",
+    ],
+  ],
+  decision = "allow",
+  match = [["git", "config", "--get", "user.name"], "git config --list"],
+  not_match = [["git", "config", "user.name", "x"]],
+)
+prefix_rule(
+  pattern = [
+    "rtk",
+    "git",
+    "config",
+    [
+      "--get",
+      "--get-all",
+      "--get-regexp",
+      "--list",
+      "-l",
+      "--show-origin",
+      "--show-scope",
+      "get",
+      "list",
+    ],
+  ],
+  decision = "allow",
+  match = [
+    ["rtk", "git", "config", "--get", "user.name"],
+    "rtk git config --list",
+  ],
+  not_match = [["rtk", "git", "config", "user.name", "x"]],
+)
+
+# reflog 查看.
+prefix_rule(
+  pattern = ["git", "reflog"],
   decision = "allow",
 )
 prefix_rule(
-  pattern = ["rtk", "git", ["push", "tag"]],
-  decision = "prompt",
+  pattern = ["rtk", "git", "reflog"],
+  decision = "allow",
+)
+
+# reset 默认只回退索引与 HEAD, 工作区内容仍可找回.
+prefix_rule(
+  pattern = ["git", "reset"],
+  decision = "allow",
+  match = ["git reset", "git reset HEAD~1", "git reset --soft HEAD~1"],
 )
 prefix_rule(
-  pattern = ["git", ["push", "tag"]],
+  pattern = ["rtk", "git", "reset"],
+  decision = "allow",
+  match = [
+    "rtk git reset",
+    "rtk git reset HEAD~1",
+    "rtk git reset --soft HEAD~1",
+  ],
+)
+
+# 本地工作流: 只影响本工作区与本地对象库.
+prefix_rule(
+  pattern = [
+    "git",
+    [
+      "add",
+      "commit",
+      "fetch",
+      "pull",
+      "clone",
+      "init",
+      "switch",
+      "checkout",
+      "merge",
+      "rebase",
+      "cherry-pick",
+      "revert",
+      "am",
+      "apply",
+      "mv",
+      "rm",
+      "stash",
+      "branch",
+      "tag",
+      "worktree",
+      "submodule",
+      "sparse-checkout",
+      "archive",
+      "bundle",
+      "format-patch",
+      "request-pull",
+      "hash-object",
+      "update-index",
+      "read-tree",
+      "write-tree",
+      "commit-tree",
+      "checkout-index",
+      "repack",
+      "pack-refs",
+      "gc",
+      "maintenance",
+      "notes",
+      "replace",
+      "bisect",
+      "lfs",
+    ],
+  ],
+  decision = "allow",
+)
+prefix_rule(
+  pattern = [
+    "rtk",
+    "git",
+    [
+      "add",
+      "commit",
+      "fetch",
+      "pull",
+      "clone",
+      "init",
+      "switch",
+      "checkout",
+      "merge",
+      "rebase",
+      "cherry-pick",
+      "revert",
+      "am",
+      "apply",
+      "mv",
+      "rm",
+      "stash",
+      "branch",
+      "tag",
+      "worktree",
+      "submodule",
+      "sparse-checkout",
+      "archive",
+      "bundle",
+      "format-patch",
+      "request-pull",
+      "hash-object",
+      "update-index",
+      "read-tree",
+      "write-tree",
+      "commit-tree",
+      "checkout-index",
+      "repack",
+      "pack-refs",
+      "gc",
+      "maintenance",
+      "notes",
+      "replace",
+      "bisect",
+      "lfs",
+    ],
+  ],
+  decision = "allow",
+)
+
+# 影响远端状态或难以回溯的操作 (prompt)
+
+# 推送会改变远端状态 (含 force push).
+prefix_rule(
+  pattern = ["git", "push"],
   decision = "prompt",
+  justification = "会写入远端仓库, 改变他人可见的分支历史",
+  match = [["git", "push", "origin", "main"], "git push --force-with-lease"],
+)
+prefix_rule(
+  pattern = ["rtk", "git", "push"],
+  decision = "prompt",
+  justification = "会写入远端仓库, 改变他人可见的分支历史",
+  match = [
+    ["rtk", "git", "push", "origin", "main"],
+    "rtk git push --force-with-lease",
+  ],
+)
+
+# 删除/强制移动分支.
+prefix_rule(
+  pattern = [
+    "git",
+    "branch",
+    [
+      "-d",
+      "-D",
+      "-m",
+      "-M",
+      "-c",
+      "-C",
+      "-f",
+      "--delete",
+      "--move",
+      "--copy",
+      "--force",
+    ],
+  ],
+  decision = "prompt",
+  justification = "会删除或强制移动分支引用",
+  match = [["git", "branch", "-D", "main"]],
+)
+prefix_rule(
+  pattern = [
+    "rtk",
+    "git",
+    "branch",
+    [
+      "-d",
+      "-D",
+      "-m",
+      "-M",
+      "-c",
+      "-C",
+      "-f",
+      "--delete",
+      "--move",
+      "--copy",
+      "--force",
+    ],
+  ],
+  decision = "prompt",
+  justification = "会删除或强制移动分支引用",
+  match = [["rtk", "git", "branch", "-D", "main"]],
+)
+
+# 删除/强制移动 tag (发布由 push 规则拦截).
+prefix_rule(
+  pattern = ["git", "tag", ["-d", "-D", "-f", "--delete", "--force"]],
+  decision = "prompt",
+  justification = "会删除或强制覆盖 tag 引用",
+  match = [["git", "tag", "-d", "v1.0.0"]],
+)
+prefix_rule(
+  pattern = ["rtk", "git", "tag", ["-d", "-D", "-f", "--delete", "--force"]],
+  decision = "prompt",
+  justification = "会删除或强制覆盖 tag 引用",
+  match = [["rtk", "git", "tag", "-d", "v1.0.0"]],
+)
+
+# 硬重置会丢弃未提交改动.
+prefix_rule(
+  pattern = ["git", "reset", ["--hard", "--keep", "--merge", "-p", "--patch"]],
+  decision = "prompt",
+  justification = "会丢弃工作区或索引中的未提交改动",
+  match = ["git reset --hard HEAD~1"],
+)
+prefix_rule(
+  pattern = [
+    "rtk",
+    "git",
+    "reset",
+    ["--hard", "--keep", "--merge", "-p", "--patch"],
+  ],
+  decision = "prompt",
+  justification = "会丢弃工作区或索引中的未提交改动",
+  match = ["rtk git reset --hard HEAD~1"],
+)
+
+# restore 会丢弃工作区改动.
+prefix_rule(
+  pattern = ["git", "restore"],
+  decision = "prompt",
+  justification = "会丢弃工作区中的未提交改动",
+  match = [["git", "restore", "file.txt"]],
+)
+prefix_rule(
+  pattern = ["rtk", "git", "restore"],
+  decision = "prompt",
+  justification = "会丢弃工作区中的未提交改动",
+  match = [["rtk", "git", "restore", "file.txt"]],
+)
+
+# clean 会删除未跟踪文件.
+prefix_rule(
+  pattern = ["git", "clean"],
+  decision = "prompt",
+  justification = "会删除未跟踪文件, 无法通过 git 恢复",
+  match = ["git clean -fd"],
+)
+prefix_rule(
+  pattern = ["rtk", "git", "clean"],
+  decision = "prompt",
+  justification = "会删除未跟踪文件, 无法通过 git 恢复",
+  match = ["rtk git clean -fd"],
+)
+
+# checkout 的强制/路径回滚形式.
+prefix_rule(
+  pattern = ["git", "checkout", ["-f", "--force", "--", "."]],
+  decision = "prompt",
+  justification = "会强制覆盖或回滚工作区文件",
+  match = [["git", "checkout", "--", "file.txt"], "git checkout ."],
+)
+prefix_rule(
+  pattern = ["rtk", "git", "checkout", ["-f", "--force", "--", "."]],
+  decision = "prompt",
+  justification = "会强制覆盖或回滚工作区文件",
+  match = [["rtk", "git", "checkout", "--", "file.txt"], "rtk git checkout ."],
+)
+
+# stash 丢弃.
+prefix_rule(
+  pattern = ["git", "stash", ["drop", "clear"]],
+  decision = "prompt",
+  justification = "会删除 stash 记录",
+  match = ["git stash drop", "git stash clear"],
+)
+prefix_rule(
+  pattern = ["rtk", "git", "stash", ["drop", "clear"]],
+  decision = "prompt",
+  justification = "会删除 stash 记录",
+  match = ["rtk git stash drop", "rtk git stash clear"],
+)
+
+# reflog 清理.
+prefix_rule(
+  pattern = ["git", "reflog", ["expire", "delete"]],
+  decision = "prompt",
+  justification = "会删除 reflog, 失去找回已丢提交的最后手段",
+)
+prefix_rule(
+  pattern = ["rtk", "git", "reflog", ["expire", "delete"]],
+  decision = "prompt",
+  justification = "会删除 reflog, 失去找回已丢提交的最后手段",
+)
+
+# 远端地址/引用变更.
+prefix_rule(
+  pattern = [
+    "git",
+    "remote",
+    ["add", "remove", "rm", "rename", "set-url", "set-head", "prune", "update"],
+  ],
+  decision = "prompt",
+  justification = "会改变仓库的远端定义, 影响后续 fetch/push 目标",
+)
+prefix_rule(
+  pattern = [
+    "rtk",
+    "git",
+    "remote",
+    ["add", "remove", "rm", "rename", "set-url", "set-head", "prune", "update"],
+  ],
+  decision = "prompt",
+  justification = "会改变仓库的远端定义, 影响后续 fetch/push 目标",
+)
+
+# submodule 结构变更.
+prefix_rule(
+  pattern = [
+    "git",
+    "submodule",
+    ["add", "deinit", "remove", "set-url", "foreach"],
+  ],
+  decision = "prompt",
+  justification = "会改写 .gitmodules 与子模块工作区, foreach 会执行任意命令",
+)
+prefix_rule(
+  pattern = [
+    "rtk",
+    "git",
+    "submodule",
+    ["add", "deinit", "remove", "set-url", "foreach"],
+  ],
+  decision = "prompt",
+  justification = "会改写 .gitmodules 与子模块工作区, foreach 会执行任意命令",
+)
+
+# worktree 删除.
+prefix_rule(
+  pattern = ["git", "worktree", ["remove", "prune"]],
+  decision = "prompt",
+  justification = "会删除工作树目录及其未提交改动",
+)
+prefix_rule(
+  pattern = ["rtk", "git", "worktree", ["remove", "prune"]],
+  decision = "prompt",
+  justification = "会删除工作树目录及其未提交改动",
+)
+
+# 对象库清理.
+prefix_rule(
+  pattern = ["git", "prune"],
+  decision = "prompt",
+  justification = "会删除不可达对象, 影响 reflog 找回",
+)
+prefix_rule(
+  pattern = ["rtk", "git", "prune"],
+  decision = "prompt",
+  justification = "会删除不可达对象, 影响 reflog 找回",
+)
+
+# gc 的立即清理形式.
+prefix_rule(
+  pattern = ["git", "gc", ["--prune=now", "--prune=all", "--prune"]],
+  decision = "prompt",
+  justification = "会立即清除不可达对象, 影响 reflog 找回",
+)
+prefix_rule(
+  pattern = ["rtk", "git", "gc", ["--prune=now", "--prune=all", "--prune"]],
+  decision = "prompt",
+  justification = "会立即清除不可达对象, 影响 reflog 找回",
+)
+
+# config 写入.
+prefix_rule(
+  pattern = [
+    "git",
+    "config",
+    ["--unset", "--unset-all", "--replace-all", "--add", "--edit", "-e"],
+  ],
+  decision = "prompt",
+  justification = "会写入仓库或全局配置, 可能影响远端地址, hooks 与凭据",
+  match = [["git", "config", "--unset", "user.name"]],
+)
+prefix_rule(
+  pattern = [
+    "rtk",
+    "git",
+    "config",
+    ["--unset", "--unset-all", "--replace-all", "--add", "--edit", "-e"],
+  ],
+  decision = "prompt",
+  justification = "会写入仓库或全局配置, 可能影响远端地址, hooks 与凭据",
+  match = [["rtk", "git", "config", "--unset", "user.name"]],
+)
+
+# 历史重写工具.
+prefix_rule(
+  pattern = ["git", ["filter-repo", "filter-branch"]],
+  decision = "prompt",
+  justification = "会重写全部提交历史, 可改用 `git rebase`/`git revert` 等可回溯方式",
+)
+prefix_rule(
+  pattern = ["rtk", "git", ["filter-repo", "filter-branch"]],
+  decision = "prompt",
+  justification = "会重写全部提交历史, 可改用 `git rebase`/`git revert` 等可回溯方式",
+)
+
+# LFS 迁移与推送.
+prefix_rule(
+  pattern = ["git", "lfs", ["push", "migrate", "import", "export"]],
+  decision = "prompt",
+  justification = "会改写历史中的大文件存储或写入 LFS 远端",
+)
+prefix_rule(
+  pattern = ["rtk", "git", "lfs", ["push", "migrate", "import", "export"]],
+  decision = "prompt",
+  justification = "会改写历史中的大文件存储或写入 LFS 远端",
+)
+
+# notes 删除/编辑.
+prefix_rule(
+  pattern = ["git", "notes", ["remove", "edit"]],
+  decision = "prompt",
+  justification = "会删除或改写 notes 内容",
+)
+prefix_rule(
+  pattern = ["rtk", "git", "notes", ["remove", "edit"]],
+  decision = "prompt",
+  justification = "会删除或改写 notes 内容",
 )

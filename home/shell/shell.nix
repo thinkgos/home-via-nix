@@ -8,7 +8,6 @@
   imports = [
     ./zsh.nix
     ./nushell/nushell.nix
-    # ./bash.nix
   ];
 
   home.shellAliases = {

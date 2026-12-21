@@ -5,6 +5,8 @@
   ...
 }:
 {
+  xdg.configFile."zsh/.zshrc-ai".source = ./templates/ai;
+
   programs.zsh = {
     enable = true;
     enableCompletion = true;
@@ -30,7 +32,7 @@
     initContent = lib.mkMerge [
       # (lib.mkOrder 100 "zmodload zsh/zprof") # 测试
       # (lib.mkOrder 500 "")
-      # (lib.mkOrder 550 "zstyle ':completion:*' check-path false")
+      # (lib.mkOrder 550 "")
       (lib.mkOrder 1500 ''
         autoload -U +X bashcompinit && bashcompinit
         if [[ "$TERM" == "xterm-kitty" ]] && ! infocmp "$TERM" >/dev/null 2>&1; then
@@ -39,7 +41,6 @@
         if [[ "$TERM" == "xterm-ghostty" ]] && ! infocmp "$TERM" >/dev/null 2>&1; then
         export TERM=xterm-256color
         fi
-
         _load_profile_ai() {
           source "${config.xdg.configHome}/zsh/.zshrc-credentials"
           source "${config.xdg.configHome}/zsh/.zshrc-ai"
@@ -84,11 +85,6 @@
   };
   # 创建环境变量配置文件，如果不存在
   home.activation.create-zshrc-credentials = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    file=${config.xdg.configHome}/zsh/.zshrc-ai
-    cat <<'EOF' > "$file"
-    ${builtins.readFile ./templates/ai}
-    EOF
-
     file=${config.xdg.configHome}/zsh/.zshrc-credentials
     if [ ! -f "$file" ]; then
       mkdir -p "$(dirname "$file")"

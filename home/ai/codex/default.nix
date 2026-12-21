@@ -25,4 +25,15 @@
     rules = import ./rules.nix { inherit config lib pkgs; };
     skills = import ./skills.nix { inherit config lib pkgs; };
   };
+
+  # codex 不读取软链接形式的规则文件, 见 https://github.com/openai/codex/issues/32658
+  # 因此把规则合并写入真实文件, 每次激活都重新生成以保持与 rules/ 一致.
+  home.activation.create-codex-rules = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    file=${config.home.homeDirectory}/.codex/rules/merged.rules
+    mkdir -p "$(dirname "$file")"
+    cat <<'EOF' > "$file"
+    ${builtins.readFile ./rules/git.rules}
+    ${builtins.readFile ./rules/non-effect.rules}
+    EOF
+  '';
 }
