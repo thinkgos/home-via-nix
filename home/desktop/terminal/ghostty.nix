@@ -19,6 +19,9 @@
         # warning(winproto_wayland): your compositor does not support the wlr-layer-shell protocol; disabling quick terminal
         # "global:super+backquote=toggle_quick_terminal"
 
+        # 取消默认绑定
+        "ctrl+enter=unbind" # 取消 ctrl+enter=toggle_fullscreen
+
         # 杂项
         "ctrl+-=decrease_font_size:2" # 减少字体大小
         "ctrl+==increase_font_size:2" # 增加字体大小
