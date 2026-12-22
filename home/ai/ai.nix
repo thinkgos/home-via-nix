@@ -6,12 +6,13 @@
 }:
 {
   imports = [
-    ./mcp.nix
     ./claude
     ./codex
     ./deepseek
     ./opencode
     ./herdr
+    ./mcp.nix
+    ./skill.nix
   ];
 
   home.packages = with pkgs; [

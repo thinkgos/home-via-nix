@@ -42,6 +42,8 @@
     "claude-md-management@claude-plugins-official" = true;
     "code-simplifier@claude-plugins-official" = true;
     "skill-creator@claude-plugins-official" = true;
+    "playwright@anthropic-plugin-directory" = true;
+    "caveman@anthropic-plugin-directory" = true;
   };
   hooks = {
     SessionStart = [ ];

@@ -8,7 +8,7 @@
 npm_manager: npm
 npm_app_prune: false
 npm_apps:
-  - name: codegraph
-    package: "@colbymchenry/codegraph"
   - name: drawio-mcp
     package: "@drawio/mcp"
+  - name: caveman
+    package: "@caveman-ai/cli"

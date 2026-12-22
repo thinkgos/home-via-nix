@@ -5,6 +5,9 @@
   ...
 }:
 {
+  home.packages = with pkgs; [
+    codegraph # Pre-indexed code knowledge graph for AI coding agents
+  ];
   programs.mcp = {
     enable = true;
     servers = {
