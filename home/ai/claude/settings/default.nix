@@ -45,20 +45,6 @@
     "playwright@anthropic-plugin-directory" = true;
     "caveman@anthropic-plugin-directory" = true;
   };
-  hooks = {
-    SessionStart = [ ];
-    PreToolUse = [
-      {
-        matcher = "Bash";
-        hooks = [
-          {
-            type = "command";
-            command = "${pkgs.rtk}/bin/rtk hook claude";
-          }
-        ];
-      }
-    ];
-    PostToolUse = [ ];
-  };
+  hooks = import ./hooks.nix { inherit config lib pkgs; };
   permissions = import ./permissions.nix { };
 }
