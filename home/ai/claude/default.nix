@@ -11,7 +11,7 @@
     enable = true;
     enableMcpIntegration = true;
     # 配置路径, 默认~/.claude
-    # configDir = "${config.home.homeDirectory}/.claude";
+    configDir = "${config.home.homeDirectory}/.claude";
     # 自定义output styles
     outputStyles = { };
     settings = import ./settings { inherit config lib pkgs; };
@@ -19,7 +19,7 @@
     lspServers = import ./lsp-servers.nix { inherit config lib pkgs; };
     mcpServers = import ./mcp-servers.nix { inherit config lib pkgs; };
     # 全局上下文
-    # context = "";
+    context = ../agents/agents-memory.md;
     # 自定义marketplaces
     marketplaces = import ./marketplaces.nix { inherit config lib pkgs; };
     # 自定义agents, 默认${configDir}/agents
