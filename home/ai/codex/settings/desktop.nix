@@ -18,7 +18,10 @@
   # Appearance
   appearanceTheme = "system";
   appearanceDarkCodeThemeId = "catppuccin";
+  appearanceDiffMarkerStyle = "color";
+  usePointerCursors = true;
   codeFontSize = 12;
+  sansFontSize = 14;
   # Git
   git-pull-request-merge-method = "squash";
   git-always-force-push = false;
@@ -34,7 +37,11 @@
     ink = "#cdd6f4";
     opaqueWindows = false;
     surface = "#1e1e2e";
-    fonts = { };
+    fonts = {
+      ui = "JetBrainsMono Nerd Font Mono";
+      content = "JetBrainsMono Nerd Font Mono";
+      code = "JetBrainsMono Nerd Font Mono";
+    };
     semanticColors = {
       diffAdded = "#a6e3a1";
       diffRemoved = "#f38ba8";

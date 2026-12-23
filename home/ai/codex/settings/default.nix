@@ -11,7 +11,7 @@
   approval_policy = "on-request";
   approvals_reviewer = "user";
   web_search = "disabled";
-  # sandbox_mode = "workspace-write";
+  sandbox_mode = "workspace-write";
   # Extra settings used only when sandbox_mode = "workspace-write".
   sandbox_workspace_write = {
     network_access = true; # 允许出站网络访问
