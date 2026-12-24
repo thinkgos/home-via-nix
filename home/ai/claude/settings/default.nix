@@ -30,11 +30,12 @@
   # git提交和pr的署名
   # https://code.claude.com/docs/zh-CN/settings-reference#attribution
   includeCoAuthoredBy = false;
-  attribution = {
-    commit = "Generated with AI\n\nCo-Authored-By: AI <ai@example.com>";
-    pr = "";
-    sessionUrl = false;
-  };
+  attribution = false;
+  # attribution = {
+  #   commit = "Generated with AI\n\nCo-Authored-By: AI <ai@example.com>";
+  #   pr = "";
+  #   sessionUrl = false;
+  # };
 
   # 启用的插件
   enabledPlugins = {
