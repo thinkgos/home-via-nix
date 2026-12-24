@@ -5,6 +5,11 @@
   ...
 }:
 {
+  home.file.".codex/model-catalog" = {
+    source = ./model-catalog;
+    recursive = true;
+  };
+
   # https://learn.chatgpt.com/docs/configuration
   # https://learn.chatgpt.com/zh-Hans/docs/configuration
   # https://nix-community.github.io/home-manager/options/home-manager/programs/codex.html
