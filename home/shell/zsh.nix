@@ -32,7 +32,20 @@
     initContent = lib.mkMerge [
       # (lib.mkOrder 100 "zmodload zsh/zprof") # 测试
       # (lib.mkOrder 500 "")
-      # (lib.mkOrder 550 "")
+      (lib.mkOrder 550 ''
+        # mino api
+        #export AI_MIMO_API_KEY="$(cat ${config.sops.secrets.ai_mimo_api_key.path})"
+        # mimo token plan
+        #export AI_MIMO_TP_API_KEY="$(cat ${config.sops.secrets.ai_mimo_tp_api_key.path})"
+        # deepseek
+        #export AI_DEEPSEEK_API_KEY="$(cat ${config.sops.secrets.ai_deepseek_api_key.path})"
+        # openroute
+        #export AI_OPENROUTER_API_KEY="$(cat ${config.sops.secrets.ai_openrouter_api_key.path})"
+        # nvidia
+        #export AI_NVIDIA_API_KEY="$(cat ${config.sops.secrets.ai_nvidia_api_key.path})"
+        # custom
+        #export AI_CUSTOM_API_KEY="$(cat ${config.sops.secrets.ai_custom_api_key.path})"
+      '')
       (lib.mkOrder 1500 ''
         autoload -U +X bashcompinit && bashcompinit
         if [[ "$TERM" == "xterm-kitty" ]] && ! infocmp "$TERM" >/dev/null 2>&1; then

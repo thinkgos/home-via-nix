@@ -7,6 +7,7 @@
 }:
 {
   imports = [
+    ./sops.nix
     ./nixpkgs.nix
     ./xdg/xdg.nix
     ./systemd.nix

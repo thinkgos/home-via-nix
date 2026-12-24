@@ -22,6 +22,7 @@ let
         })
 
         # Add the Home Manager module
+        inputs.sops-nix.homeManagerModules.sops
         inputs.stylix.homeModules.stylix
         inputs.lan-mouse.homeManagerModules.default
         inputs.niri.homeModules.niri
