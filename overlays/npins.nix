@@ -7,4 +7,5 @@ final: prev: {
   npins-hyprsplit = sources.hyprsplit;
   npins-vicinae-extensions = sources.vicinae-extensions;
   npins-mattpocock-skills = sources.mattpocock-skills;
+  npins-worktrunk = sources.worktrunk;
 }
