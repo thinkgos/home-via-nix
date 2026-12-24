@@ -13,7 +13,7 @@
     servers = {
       codegraph = {
         enabled = true;
-        command = "codegraph";
+        command = "${pkgs.codegraph}/bin/codegraph";
         args = [
           "serve"
           "--mcp"
