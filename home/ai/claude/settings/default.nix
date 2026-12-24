@@ -21,13 +21,12 @@
     API_TIMEOUT_MS = "300000";
     CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC = "1";
   };
-  # See @home/programs/git/worktrunk.nix statusLine.
-  # statusLine = {
-  #   type = "command";
-  #   command = "${pkgs.worktrunk}/bin/wt list statusline -v --format=claude-code";
-  #   padding = 0;
-  # };
-
+  # statusLine.
+  statusLine = {
+    type = "command";
+    command = "${pkgs.worktrunk}/bin/wt list statusline --format=claude-code";
+    padding = 0;
+  };
   # git提交和pr的署名
   # https://code.claude.com/docs/zh-CN/settings-reference#attribution
   includeCoAuthoredBy = false;

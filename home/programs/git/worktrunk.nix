@@ -13,11 +13,16 @@
     enableZshIntegration = true;
     claudeCodeIntegration = {
       enable = true;
+      # 由 @home/ai/claude/settings/default.nix 的 statusLine 管理.
+      statusLine = false;
+      # claude code 活动跟踪标志(🤖/💬 in wt list).
       activityTrackingHooks = config.programs.worktrunk.claudeCodeIntegration.enable;
-      configurationSkill = false;
-      statusLine = config.programs.worktrunk.claudeCodeIntegration.enable;
-      switchCreateSkill = config.programs.worktrunk.claudeCodeIntegration.enable;
+      # WorktreeCreate/WorktreeRemove hooks
       worktreeHooks = config.programs.worktrunk.claudeCodeIntegration.enable;
+      # 由 @home/ai/agents/skills.nix 统一管理
+      # worktrunk 和 wt-switch-create skill
+      configurationSkill = false;
+      switchCreateSkill = false;
     };
     settings = { };
   };
