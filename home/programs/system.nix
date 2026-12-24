@@ -42,12 +42,5 @@
     ncdu # 磁盘分析工具
     kondo # 软件项目缓存清理工具
     oxker # docker查看和管理
-
-    #! 加密用
-    # mkdir -p ~/.config/sops/age
-    # age-keygen -o ~/.config/sops/age/keys.txt
-    # age-keygen -y ~/.config/sops/age/keys.txt
-    age
-    sops
   ];
 }
