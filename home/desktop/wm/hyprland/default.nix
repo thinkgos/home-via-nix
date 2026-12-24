@@ -220,7 +220,7 @@ in
       # https://github.com/shezdy/hyprsplit
       "hyprsplit/init" = {
         autoLoad = false;
-        content = builtins.readFile "${pkgs.hyprsplit}/init.lua";
+        content = builtins.readFile "${pkgs.npins-hyprsplit}/init.lua";
       };
       "hyprload" = {
         autoLoad = true;

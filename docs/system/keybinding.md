@@ -70,7 +70,8 @@
 | 启动warp终端 | `SUPER` + `ALT` + `N` | ✅ | ✅ |
 | 启动文件管理器 | `Super` + `E` | ✅ | ✅ |
 | 启动网页浏览器 | `Super` + `B` | ✅ | ✅ |
-| 启动应用IDE | `Super` + `P` | ✅ | ✅ |
+| 启动 VS Code | `Super` + `P` | ✅ | ✅ |
+| 启动 Zed 编辑器 | `Super` + `Alt` + `P` | ✅ | ✅ |
 | 启动应用启动器 | `Super` + `A` | ✅ | ✅ |
 | 启动多功能启动器 | `Super` + `D` | ✅ | ✅ |
 | 启动配置视图 | `Super` + `F1` | ✅ | ✅ |
@@ -137,12 +138,14 @@
 | 切换预设窗口高度-向后 | `Super` + `Alt` + `R` | ✅ | ❌ |
 | 窗口高度减小 | `Super` + `Alt` + `Minus` | ✅ | ✅ |
 | 窗口高度增大 | `Super` + `Alt` + `Equal` | ✅ | ✅ |
+| 窗口成组 | `Super` + `G` | ❌ | ✅ |
+| 锁定窗口组 | `Super` + `Y` | ❌ | ✅ |
 | 切换应用窗口 | `Alt` + `Tab` | ✅ | ✅ |
 | 吞噬或驱逐窗口-左边 | `Super` + `bracketleft` | ✅ | ❌ |
 | 吞噬或驱逐窗口-右边 | `Super` + `bracketright` | ✅ | ❌ |
 | 切换到上一个窗口 | `Super` + `bracketleft` | ❌ | ✅ |
 | 切换到下一个窗口 | `Super` + `bracketright` | ❌ | ✅ |
-| 孤儿窗口回收 | `SUPER` + `0` | ❌ | ✅(hyprsplit) |
+| 收集孤立窗口 | `Super` + `0` | ❌ | ✅(hyprsplit) |
 
 ## 鼠标
 

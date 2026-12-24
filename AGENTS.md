@@ -4,10 +4,11 @@
 
 ## 概览
 
-此代码库包含一个基于 **Nix 的 home-manager 配置**，用于管理不同 Linux 发行版上的用户环境。它使用 **Nix flakes** 来实现可复现性，并采用模块化配置来管理终端和图形环境。该项目结合了：
+此代码库包含一个基于 **Nix 的 home-manager 配置**，用于管理不同 Linux 发行版上的用户环境。它使用 **Nix flakes** 来实现可复现性，并采用模块化配置来管理 AI CLI, 终端和图形环境。该项目结合了：
 
-- **Nix/Home Manager** 用于声明式用户环境管理
+- **Nix/Home Manager** 用于声明式用户环境和 AI CLI 配置管理
 - **Ansible roles** 用于系统包、GitHub 应用、Flathub 应用、Python/npm 工具及商业软件安装
+- **npins** 用于固定 AI skills, 窗口管理器插件和启动器扩展等非 flake 依赖
 
 ## 架构概述
 
@@ -15,6 +16,7 @@
 
 ```text
 ├── bootstrap.sh              # Ubuntu server 安装 wm 初始化脚本
+├── bootstrap-ai.sh           # 初始化 Claude Code 和 Codex 的 rtk 全局集成
 ├── upgrade.sh                # 配置升级脚本
 ├── flake.nix                 # Home Manager 主配置入口点
 ├── flake/                    # Flake 辅助模块
@@ -38,7 +40,15 @@
 │   │   ├── xdg.nix           # XDG 入口配置（mime、userDirs、systemDirs）
 │   │   ├── assets.nix        # 资源配置
 │   │   └── autostart.nix     # 自启动配置
-│   ├── ai/                   # CLI AI 工具模块（claude、codex、deepseek、opencode、herdr、mcp 等）
+│   ├── ai/                   # CLI AI 工具模块
+│   │   ├── ai.nix            # AI 入口, 导入 claude/codex/deepseek/opencode/herdr/mcp
+│   │   ├── agents/           # 共享上下文 memory.md 和共享 skills.nix
+│   │   ├── claude/           # Claude Code 配置
+│   │   ├── codex/            # Codex 配置, rules 和 model providers
+│   │   ├── deepseek/         # deepseek-harness 预留配置
+│   │   ├── opencode/         # OpenCode 配置和配置目录模板
+│   │   ├── herdr/            # Herdr 配置
+│   │   └── mcp.nix           # codegraph 和 drawio MCP servers
 │   ├── desktop/              # 桌面系统模块
 │   │   ├── desktop.nix       # 桌面入口，导入 wm/、terminal/、editor/、programs/ 等
 │   │   ├── editor/           # 图形编辑器（zed 等）
@@ -64,7 +74,7 @@
 │   ├── editor/               # 终端编辑器（neovim、vim）
 │   ├── fun/                  # 娱乐工具
 │   ├── programs/             # CLI 工具（git、ansible、starship、zellij、nix、tldr、password-store 等）
-│   └── shell/                # Shell 配置（zsh、nushell、templates）
+│   └── shell/                # Shell 配置（zsh、nushell、AI provider 和凭据模板）
 ├── roles/                    # Ansible roles
 │   ├── system/               # 系统包角色
 │   ├── github/               # GitHub 应用角色，支持版本跟踪和包/二进制策略
@@ -75,7 +85,7 @@
 ├── overlays/                 # Nixpkgs overlays
 │   ├── default.nix           # overlays 入口, 组装 nixpkgs.overlays 列表 (niri/packages/npins/nixpkgs)
 │   ├── nixpkgs.nix           # flake inputs 包 overlay (phonto/anyrun/hyprland/niri 等)
-│   ├── npins.nix             # npins 依赖 overlay (ghostty-cursor-shaders 等)
+│   ├── npins.nix             # npins 依赖 overlay (ghostty-cursor-shaders/hyprsplit/vicinae-extensions/mattpocock-skills)
 │   └── packages.nix          # 自定义包 overlay (packages/, ohlib/ohshell 等)
 ├── packages/                 # Nix 包（hvn、ohlib、ohshell、home-assets）
 ├── npins/                    # Nix pins 依赖管理
@@ -87,6 +97,7 @@
 │   └── extend-swapon.sh      # 扩展 swap 脚本
 ├── docs/                     # 文档目录（mdbook）
 │   ├── guide.md              # 使用指南（SUMMARY.md 为目录索引）
+│   ├── ai/                   # AI CLI 配置说明
 │   ├── system/               # 系统文档（issues、keybinding、launcher、manual-install）
 │   └── terminal/             # 终端文档（keybinding）
 ├── examples/                 # 示例配置（cloud-init installer 等）
@@ -131,8 +142,16 @@
 
 ### Nix Flake 命令
 - 更新所有 flake：`nix flake update`
+- 更新 npins 依赖：`npins update`
 - 显示可用的 flake 输出：`nix flake show`
 - 构建特定配置：`nix build .#thinkgo-laptop-hyprland`
+
+### AI CLI 管理
+- 初始化 rtk 全局集成：`./bootstrap-ai.sh`
+- 共享上下文：`home/ai/agents/memory.md`
+- 共享 skills：`home/ai/agents/skills.nix`
+- MCP servers：`home/ai/mcp.nix`
+- Provider 和凭据模板：`home/shell/templates/ai` 和 `home/shell/templates/credentials`
 
 ### Ansible 系统包管理
 - 前置条件：`home-manager` 已经切换到用户配置，它包含了 `ansible`。
@@ -163,6 +182,8 @@
 
 ### 更新 `home-manager` 配置依赖时
 - 对于 Nix flake 输入：`nix flake update` 然后审查 `flake.lock`。
+- 对于 npins 输入：`npins update` 然后审查 `npins/sources.json`。
+- 对于 AI 共享上下文或 skills：检查 `home/ai/agents/memory.md` 和 `home/ai/agents/skills.nix`。
 
 ### 添加新 System 包时
 1. 通用包在 `roles/system/vars/main.yml` 中添加条目，发行版特定则在 `roles/system/vars/deb.yml` 或 `roles/system/vars/rpm.yml` 中添加。
@@ -188,6 +209,12 @@
 1. 在 `hosts/` 目录下创建新的主机配置文件（按 `<主机>-<窗口管理器>.nix` 命名，如 `xxx-hyprland.nix`、`xxx-niri.nix`），通过 `lib.recursiveUpdate` 合并 `preset.nix`。
 2. 在 `flake/hosts.nix` 中添加 `mkHome` 调用。
 
+### 修改 AI 配置时
+1. 共享上下文写入 `home/ai/agents/memory.md`, 共享 skill 写入 `home/ai/agents/skills.nix`。
+2. MCP server 在 `home/ai/mcp.nix` 中维护。
+3. Provider 环境变量同时检查 `home/shell/templates/ai` 和 `home/shell/templates/credentials`。
+4. 修改后运行 `home-manager build --flake .#<配置名>`。
+
 ### 调试问题时
 1. 查看 `docs/system/issues.md` 了解已知问题（SELinux、PATH、XDG_DATA_DIRS、IBus、AppArmor 等）。
 2. 检查 home-manager 日志：`journalctl --user -u home-manager`。
@@ -208,6 +235,8 @@
 |------|---------|
 | 应用 home 配置 | `home-manager switch --flake .#<配置名>` |
 | 更新 flake 输入 | `nix flake update` |
+| 更新 npins 输入 | `npins update` |
+| 初始化 AI 集成 | `./bootstrap-ai.sh` |
 | 安装/更新系统包 | `ansible-playbook site.yml -u $USER --tags system -K` |
 | 安装/更新 GitHub 应用 | `ansible-playbook site.yml -u $USER --tags github -K` |
 | 安装/更新 Flathub 应用 | `ansible-playbook site.yml -u $USER --tags flathub -K` |

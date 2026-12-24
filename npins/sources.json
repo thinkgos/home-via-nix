@@ -1,18 +1,5 @@
 {
   "pins": {
-    "extensions": {
-      "type": "Git",
-      "repository": {
-        "type": "GitHub",
-        "owner": "vicinaehq",
-        "repo": "extensions"
-      },
-      "branch": "main",
-      "submodules": false,
-      "revision": "afb84fe4b5253777ff82db8e19e6cc0c9b7f811f",
-      "url": "https://github.com/vicinaehq/extensions/archive/afb84fe4b5253777ff82db8e19e6cc0c9b7f811f.tar.gz",
-      "hash": "sha256-Non+frT3WG0TN60zCq63m8+d7yNmCCMaI363kZaDmPM="
-    },
     "ghostty-cursor-shaders": {
       "type": "Git",
       "repository": {
@@ -39,12 +26,41 @@
       "url": "https://github.com/shezdy/hyprsplit/archive/6b00b677d8905fb38779c91e12d6294e0e586a44.tar.gz",
       "hash": "sha256-PaoUtmk+qIP/ESdxkxnY7mUMpMHjix88qu22R5GLQqE="
     },
+    "mattpocock-skills": {
+      "type": "GitRelease",
+      "repository": {
+        "type": "GitHub",
+        "owner": "mattpocock",
+        "repo": "skills"
+      },
+      "pre_releases": false,
+      "version_upper_bound": null,
+      "release_prefix": null,
+      "submodules": false,
+      "version": "v1.3.2",
+      "revision": "85cbec972d7a79c278c793d272f7fc715850fad4",
+      "url": "https://api.github.com/repos/mattpocock/skills/tarball/refs/tags/v1.3.2",
+      "hash": "sha256-ej0ATi0BWaAx+83dBwgCQxr9J2L2qEwKhUIeIRJ03Go="
+    },
     "nixpkgs": {
       "type": "Channel",
       "name": "nixpkgs-unstable",
       "artifact": "nixexprs.tar.xz",
       "url": "https://releases.nixos.org/nixpkgs/nixpkgs-26.11pre1025900.e8273b29fe13/nixexprs.tar.xz",
       "hash": "sha256-mFP086y1bNA1g9AsY/pCue3H3W2R7ayroHyRbZrcMf0="
+    },
+    "vicinae-extensions": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "vicinaehq",
+        "repo": "extensions"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "c27cc657ec6a16f24c8b202bfbd3d9c600fdf632",
+      "url": "https://github.com/vicinaehq/extensions/archive/c27cc657ec6a16f24c8b202bfbd3d9c600fdf632.tar.gz",
+      "hash": "sha256-//dogaU02IhMXFgFOcyUfucN7O1zWzxvYGZbwUK7HjI="
     }
   },
   "version": 8

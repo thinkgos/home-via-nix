@@ -20,7 +20,7 @@
     }
     # 计算器/网络/蓝牙/音频
     {
-      match.class = "^(qalculate-gtk|nm-connection-editor|.blueman-manager-wrapped|org.pulseaudio.pavucontrol|org.fcitx.)$";
+      match.class = "^(qalculate-gtk|nm-connection-editor|blueman-manager|org.pulseaudio.pavucontrol|org.fcitx.)$";
       float = true;
       size = [
         750

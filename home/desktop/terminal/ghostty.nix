@@ -109,7 +109,7 @@
       cursor-opacity = 0.8;
 
       # custom shader
-      custom-shader = "${pkgs.ghostty-cursor-shaders}/cursor_tail.glsl";
+      custom-shader = "${pkgs.npins-ghostty-cursor-shaders}/cursor_tail.glsl";
 
       # 下拉终端(Quake 风格)
       # quick-terminal-position = "top";

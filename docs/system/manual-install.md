@@ -11,5 +11,5 @@
 - GNOME
   - [`gnome-browser-connector`](https://extensions.gnome.org) GNOME浏览器连接器
 - Other
-  - [`UltaISO`](https://www.ezbsystems.com/ultraiso/`) ISO工具
+  - [`UltraISO`](https://www.ezbsystems.com/ultraiso/) ISO工具
   - [`ventoy`](https://www.ventoy.net/cn/index.html) 多系统启动盘工具

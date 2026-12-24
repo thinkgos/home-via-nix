@@ -50,32 +50,32 @@
       (config.lib.vicinae.mkExtension {
         name = "nix";
         npmDepsHash = "sha256-TEyCCDjAtRYX2uH2TpLfe4/hTzyfMiyDhzVdyQXhEus=";
-        src = pkgs.vicinae-extensions + "/extensions/nix";
+        src = pkgs.npins-vicinae-extensions + "/extensions/nix";
       })
       (config.lib.vicinae.mkExtension {
         name = "github";
         npmDepsHash = "sha256-7E/dbV6LQaLChriVxP0bvopZpxof5UGrrRBU5lXI9eU=";
-        src = pkgs.vicinae-extensions + "/extensions/github";
+        src = pkgs.npins-vicinae-extensions + "/extensions/github";
       })
       # (config.lib.vicinae.mkExtension {
       #   name = "flathub-search";
       #   npmDepsHash = "sha256-kni3hWwg0N3LxypkcAGNqfCZn34WJKthS71W2Df+kgc=";
-      #   src = pkgs.vicinae-extensions + "/extensions/flathub-search";
+      #   src = pkgs.npins-vicinae-extensions + "/extensions/flathub-search";
       # })
       (config.lib.vicinae.mkExtension {
         name = "nerdfont-search";
         npmDepsHash = "sha256-SRWqwrWLsBvONOW/mbvxEa0gvoS8qWT4ZDEilGGdG/Y=";
-        src = pkgs.vicinae-extensions + "/extensions/nerdfont-search";
+        src = pkgs.npins-vicinae-extensions + "/extensions/nerdfont-search";
       })
       (config.lib.vicinae.mkExtension {
         name = "pass";
         npmDepsHash = "sha256-O+Wfka7rBaLZbGReOWen05M1Qvxd5IVNNC79y71zhmg=";
-        src = pkgs.vicinae-extensions + "/extensions/pass";
+        src = pkgs.npins-vicinae-extensions + "/extensions/pass";
       })
       (config.lib.vicinae.mkExtension {
         name = "color-converter";
         npmDepsHash = "sha256-EYvMY+NoCm8NaU3pEV5QUYEUkYZZiYXx7eCDD20TzrM=";
-        src = pkgs.vicinae-extensions + "/extensions/color-converter";
+        src = pkgs.npins-vicinae-extensions + "/extensions/color-converter";
       })
     ];
   };

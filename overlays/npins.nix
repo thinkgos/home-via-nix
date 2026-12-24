@@ -3,7 +3,8 @@ let
   sources = import ../npins;
 in
 final: prev: {
-  ghostty-cursor-shaders = sources.ghostty-cursor-shaders;
-  hyprsplit = sources.hyprsplit;
-  vicinae-extensions = sources.extensions;
+  npins-ghostty-cursor-shaders = sources.ghostty-cursor-shaders;
+  npins-hyprsplit = sources.hyprsplit;
+  npins-vicinae-extensions = sources.vicinae-extensions;
+  npins-mattpocock-skills = sources.mattpocock-skills;
 }

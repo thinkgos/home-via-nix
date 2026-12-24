@@ -21,10 +21,10 @@
     # context = "";
     # 全局上下文覆盖值, # CODEX_HOME/AGENTS.override.md
     # 默认使用 AGENTS.override.md 而不是 AGENTS.md, 目前内容一致
-    contextOverride = ../agents/agents-memory.md;
+    contextOverride = ../agents/memory.md;
     hooks = import ./hooks.nix { inherit config lib pkgs; };
     rules = import ./rules.nix { inherit config lib pkgs; };
-    skills = import ./skills.nix { inherit config lib pkgs; };
+    skills = import ../agents/skills.nix { inherit config lib pkgs; };
   };
 
   # codex 不读取软链接形式的规则文件, 见 https://github.com/openai/codex/issues/32658

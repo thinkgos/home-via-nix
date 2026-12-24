@@ -8,8 +8,8 @@
 
 **NOTE**:
 
-- `home-manager`通过`nix flakes`方式管理用户级配置.
-- [`ansible`](https://www.ansible.com) 管理系统包,github,flathub应用
+- `home-manager` 通过 `nix flakes` 方式管理用户级配置.
+- [`ansible`](https://www.ansible.com) 管理系统包, GitHub 应用, Flathub 应用, Python/npm 工具及商业软件.
 - 其它商业或特殊软件使用手动安装[Manual Install](system/manual-install.md).
 
 ## 1. ubuntu server(可选)
@@ -36,8 +36,8 @@ sudo setenforce 0
 - 启用flakes和nix-command实验功能：
 
 ```shell
-mkdir -p /etc/nix/nix.conf
-echo "experimental-features = nix-command flakes" >> /etc/nix/nix.conf
+sudo mkdir -p /etc/nix
+echo "experimental-features = nix-command flakes" | sudo tee -a /etc/nix/nix.conf
 ```
 
 - 添加channel, `nix-channel --add https://nixos.org/channels/nixos-unstable nixpkgs`
@@ -71,9 +71,22 @@ sudo chsh -s ~/.nix-profile/bin/zsh $USER
 ansible playbook 标签:
 
 - `system`: 安装系统包
-- `github`: 安装github应用
-- `flathub`: 安装flathub应用
+- `github`: 安装 GitHub 应用
+- `flathub`: 安装 Flathub 应用
+- `python`: 安装 Python 工具
+- `npm`: 安装 npm 全局包
+- `unfree`: 安装商业或非自由软件
 
 ```shell
-ansible-playbook site.yml -u <username> --tags system,github,flathub -K
+ansible-playbook site.yml -u <username> --tags system,github,flathub,python,npm,unfree -K
 ```
+
+## 7. 初始化 AI CLI (可选)
+
+完成 `home-manager switch` 后, 为 Claude Code 和 Codex 初始化 `rtk` 全局集成:
+
+```shell
+./bootstrap-ai.sh
+```
+
+Provider 选择和 API Key 配置位于 `~/.config/zsh/.zshrc-credentials`, 详见 [AI](ai/README.md).

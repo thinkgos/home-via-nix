@@ -10,3 +10,4 @@
   - [常见问题](./system/issues.md)
 - [终端](./terminal/README.md)
   - [按键绑定](./terminal/keybinding.md)
+- [AI](./ai/README.md)

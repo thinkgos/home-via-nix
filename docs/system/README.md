@@ -2,4 +2,4 @@
 
 ## 扩大 swap
 
-[一键脚本](../../scripts/extend_swapon.sh)
+[一键脚本](../../scripts/extend-swapon.sh)

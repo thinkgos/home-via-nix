@@ -42,7 +42,7 @@
     commands = import ./commands.nix { inherit config lib pkgs; };
     # 自定义skills, 位于 $XDG_CONFIG_HOME/opencode/skills/
     #  https://opencode.ai/docs/skills/
-    skills = import ./skills.nix { inherit config lib pkgs; };
+    skills = import ../agents/skills.nix { inherit config lib pkgs; };
     # 自定义tools, 位于 $XDG_CONFIG_HOME/opencode/tools/
     # https://opencode.ai/docs/tools/
     tools = import ./tools.nix { inherit config lib pkgs; };
