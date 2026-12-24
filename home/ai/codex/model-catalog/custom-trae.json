@@ -76,7 +76,7 @@
         "slug": "mimo-v2.6-pro",
         "display_name": "MiMo-V2.6-Pro · x0.15",
         "description": "Xiaomi MiMo: MiMo-V2.6-Pro",
-        "default_reasoning_level": "low",
+        "default_reasoning_level": "high",
         "supports_experimental_context": true,
         "support_verbosity": false,
         "apply_patch_tool_type": "freeform",
