@@ -54,7 +54,7 @@ custom)
 custom-trae)
 	export ANTHROPIC_AUTH_TOKEN="$AI_CUSTOM_API_KEY"
 	export ANTHROPIC_BASE_URL="${ANTHROPIC_BASE_URL:-http://127.0.0.1:9345}"
-	export ANTHROPIC_MODEL="${ANTHROPIC_MODEL:-cn:deepseek-v4.1-flash}"
+	export ANTHROPIC_MODEL="${ANTHROPIC_MODEL:-deepseek-v4.1-flash}"
 	;;
 esac
 
