@@ -9,6 +9,7 @@
   imports = [
     ./assets.nix
     ./autostart.nix
+    ./desktop-entries.nix
   ];
   xdg = {
     enable = true;

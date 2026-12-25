@@ -18,5 +18,6 @@
     rtk # harness proxy
     skills # The open agent skills tool
     openspec # AI-native system for spec-driven development
+    ctx7 # Context7 CLI - Manage AI coding skills and documentation context
   ];
 }

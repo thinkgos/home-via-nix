@@ -4,3 +4,12 @@ prefix_rule(
    ]],
    decision = "allow",
 )
+prefix_rule(
+   pattern = [
+    "rtk",
+    [
+      "ctx7"
+    ],
+   ],
+   decision = "allow",
+)
