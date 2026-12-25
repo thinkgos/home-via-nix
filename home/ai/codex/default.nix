@@ -42,4 +42,14 @@
     ${builtins.readFile ./rules/non-effect.rules}
     EOF
   '';
+
+  # 解决 codex pluins 暂时不支持软链接
+  # @./plugins.nix
+  home.activation.copy-plugins-to-local = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    wtdst=${config.home.homeDirectory}/.codex/plugins/cache/home-manager/worktrunk-markers/local
+    rm -rf "$wtdst"
+    mkdir -p "$wtdst"
+    cp -af "${pkgs.npins-worktrunk}/plugins/worktrunk-markers/." "$wtdst"
+    chmod -R u+w "$wtdst/"* 2>/dev/null || true
+  '';
 }

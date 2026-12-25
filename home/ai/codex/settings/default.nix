@@ -25,6 +25,9 @@
   #   ignore_rules = [ ];
   #   required_on_models = [ ];
   # };
+  plugins = [
+    { "worktrunk-markers@home-manager".enabled = true; }
+  ];
   desktop = import ./desktop.nix { };
   features = {
     local_thread_store_compression = true;
