@@ -1,3 +1,5 @@
+When checking the latest API usage for third-party libraries or frameworks, prioritize fetching official documentation using the `ctx7 library` and `ctx7 docs` commands rather than guessing from memory.
+
 # Punctuation (Mandatory)
 
 Use ASCII/half-width punctuation only; disallow full-width CJK equivalents:

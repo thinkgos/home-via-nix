@@ -50,6 +50,6 @@
     rm -rf "$wtdst"
     mkdir -p "$wtdst"
     cp -af "${pkgs.npins-worktrunk}/plugins/worktrunk-markers/." "$wtdst"
-    chmod -R u+w "$wtdst/"* 2>/dev/null || true
+    chmod -R u+w "$wtdst/." 2>/dev/null || true
   '';
 }
