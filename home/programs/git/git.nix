@@ -40,6 +40,13 @@
     git = {
       enable = true;
       lfs.enable = true;
+      ignores = [
+        "/.cache/"
+        "/.tmp/"
+        "/.marscode/"
+        "**/.claude/settings.local.json"
+        ".env.local"
+      ];
       settings = {
         user = {
           name = "thinkgo";

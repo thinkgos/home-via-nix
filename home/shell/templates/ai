@@ -1,47 +1,50 @@
-unset ANTHROPIC_AUTH_TOKEN \
-	ANTHROPIC_BASE_URL \
-	ANTHROPIC_MODEL \
-	ANTHROPIC_DEFAULT_HAIKU_MODEL \
-	ANTHROPIC_DEFAULT_HAIKU_MODEL_NAME \
-	ANTHROPIC_DEFAULT_OPUS_MODEL \
-	ANTHROPIC_DEFAULT_OPUS_MODEL_NAME \
-	ANTHROPIC_DEFAULT_SONNET_MODEL \
-	ANTHROPIC_DEFAULT_SONNET_MODEL_NAME \
-	ANTHROPIC_DEFAULT_FABLE_MODEL \
-	ANTHROPIC_DEFAULT_FABLE_MODEL_NAME
+
+if [ -n "$AI_CLAUDE_PROVIDER" ] && [[ "$AI_CLAUDE_PROVIDER" != "claude" ]]; then
+    unset ANTHROPIC_AUTH_TOKEN \
+        ANTHROPIC_BASE_URL \
+    	ANTHROPIC_MODEL \
+    	ANTHROPIC_DEFAULT_HAIKU_MODEL \
+    	ANTHROPIC_DEFAULT_HAIKU_MODEL_NAME \
+    	ANTHROPIC_DEFAULT_OPUS_MODEL \
+    	ANTHROPIC_DEFAULT_OPUS_MODEL_NAME \
+    	ANTHROPIC_DEFAULT_SONNET_MODEL \
+    	ANTHROPIC_DEFAULT_SONNET_MODEL_NAME \
+    	ANTHROPIC_DEFAULT_FABLE_MODEL \
+    	ANTHROPIC_DEFAULT_FABLE_MODEL_NAME
+fi
 
 case "$AI_CLAUDE_PROVIDER" in
 claude)
     ;;
 mimo)
 	export ANTHROPIC_AUTH_TOKEN="$AI_MIMO_API_KEY"
-	export ANTHROPIC_BASE_URL="${ANTHROPIC_BASE_URL:-https://api.xiaomimimo.com/anthropic}"
-	export ANTHROPIC_MODEL="${ANTHROPIC_MODEL:-mimo-v2.6-pro[1m]}"
+	export ANTHROPIC_BASE_URL="https://api.xiaomimimo.com/anthropic"
+	export ANTHROPIC_MODEL="mimo-v2.6-pro[1m]"
 	;;
 mimo-tp)
 	export ANTHROPIC_AUTH_TOKEN="$AI_MIMO_TP_API_KEY"
-	export ANTHROPIC_BASE_URL="${ANTHROPIC_BASE_URL:-https://token-plan-cn.xiaomimimo.com/anthropic}"
-	export ANTHROPIC_MODEL="${ANTHROPIC_MODEL:-mimo-v2.6-pro[1m]}"
+	export ANTHROPIC_BASE_URL="https://token-plan-cn.xiaomimimo.com/anthropic"
+	export ANTHROPIC_MODEL="mimo-v2.6-pro[1m]"
 	;;
 deepseek)
 	export ANTHROPIC_AUTH_TOKEN="$AI_DEEPSEEK_API_KEY"
-	export ANTHROPIC_BASE_URL="${ANTHROPIC_BASE_URL:-https://api.deepseek.com/anthropic}"
-	export ANTHROPIC_MODEL="${ANTHROPIC_MODEL:-deepseek-v4-flash[1m]}"
+	export ANTHROPIC_BASE_URL="https://api.deepseek.com/anthropic"
+	export ANTHROPIC_MODEL="deepseek-v4-flash[1m]"
 	;;
 openrouter)
 	export ANTHROPIC_AUTH_TOKEN="$AI_OPENROUTER_API_KEY"
-	export ANTHROPIC_BASE_URL="${ANTHROPIC_BASE_URL:-https://openrouter.ai/api}"
-	export ANTHROPIC_MODEL="${ANTHROPIC_MODEL:-google/gemini-3.7-flash[1m]}"
+	export ANTHROPIC_BASE_URL="https://openrouter.ai/api"
+	export ANTHROPIC_MODEL="google/gemini-3.7-flash[1m]"
 	;;
 nvidia)
 	export ANTHROPIC_AUTH_TOKEN="$AI_NVIDIA_API_KEY"
-	export ANTHROPIC_BASE_URL="${ANTHROPIC_BASE_URL:-https://integrate.api.nvidia.com}"
-	export ANTHROPIC_MODEL="${ANTHROPIC_MODEL:-deepseek-ai/deepseek-v4-flash[1m]}"
+	export ANTHROPIC_BASE_URL="https://integrate.api.nvidia.com"
+	export ANTHROPIC_MODEL="deepseek-ai/deepseek-v4-flash[1m]"
 	;;
 custom)
 	export ANTHROPIC_AUTH_TOKEN="$AI_CUSTOM_API_KEY"
-	export ANTHROPIC_BASE_URL="${ANTHROPIC_BASE_URL:-http://127.0.0.1:9346}"
-	export ANTHROPIC_MODEL="${ANTHROPIC_MODEL:-cn:deepseek-v4.1-flash}"
+	export ANTHROPIC_BASE_URL="http://127.0.0.1:9346"
+	export ANTHROPIC_MODEL="cn:deepseek-v4.1-flash"
     export ANTHROPIC_DEFAULT_HAIKU_MODEL="cn:hy4flash-free"
     export ANTHROPIC_DEFAULT_HAIKU_MODEL_NAME="cn:Hy4 flash · x0.00"
     export ANTHROPIC_DEFAULT_OPUS_MODEL="cn:mimo-v2.6-pro"
@@ -53,9 +56,12 @@ custom)
 	;;
 custom-trae)
 	export ANTHROPIC_AUTH_TOKEN="$AI_CUSTOM_API_KEY"
-	export ANTHROPIC_BASE_URL="${ANTHROPIC_BASE_URL:-http://127.0.0.1:9345}"
-	export ANTHROPIC_MODEL="${ANTHROPIC_MODEL:-deepseek-v4.1-flash}"
+	export ANTHROPIC_BASE_URL="http://127.0.0.1:9345"
+	export ANTHROPIC_MODEL="deepseek-v4.1-flash"
 	;;
+*)
+    print -u2 "unknown AI_CLAUDE_PROVIDER: $AI_CLAUDE_PROVIDER"
+    ;;
 esac
 
 if [ -n "$AI_CLAUDE_PROVIDER" ] && [[ "$AI_CLAUDE_PROVIDER" != "claude" ]]; then
