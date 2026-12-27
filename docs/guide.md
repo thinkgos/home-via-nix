@@ -33,7 +33,7 @@ sudo setenforce 0
 ## 3. 安装nix
 
 - [Install Nix](https://nixos.org/download/#download-nix)
-- 启用flakes和nix-command实验功能：
+- 启用flakes和nix-command实验功能:
 
 ```shell
 sudo mkdir -p /etc/nix
@@ -53,7 +53,7 @@ echo "experimental-features = nix-command flakes" | sudo tee -a /etc/nix/nix.con
 ```shell
 # 切换对应配置, <配置名> 为flake.nix中定义的配置名
 home-manager switch --flake .#<配置名>
-# 仅构建配置（不切换，用于测试）
+# 仅构建配置(不切换, 用于测试)
 home-manager build --flake .#<配置名>
 # 查看配置生成历史
 home-manager generations

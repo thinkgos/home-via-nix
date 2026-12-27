@@ -43,7 +43,7 @@
       Service = {
         ExecStartPre = "/bin/sleep 5"; # 延迟 5 秒启动
 
-        # 注意：这里的变量需要根据你实际的 Sunshine 路径或脚本进行替换
+        # 注意:这里的变量需要根据你实际的 Sunshine 路径或脚本进行替换
         ExecStart = "${pkgs.sunshine}/bin/sunshine";
         ExecStop = "/bin/pkill sunshine";
         Restart = "on-failure";

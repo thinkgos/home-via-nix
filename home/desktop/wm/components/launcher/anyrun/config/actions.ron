@@ -39,7 +39,7 @@ Config(
     (
       title: "🖼️ Wallpaper Picker Side",
       command: "hvn-picker-wallpaper -m side",
-      description: "设置壁纸（侧边栏）",
+      description: "设置壁纸(侧边栏)",
       icon: "web-browser",
       confirm: false,
     ),

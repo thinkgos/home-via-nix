@@ -91,7 +91,7 @@
       ];
     };
   };
-  # 创建环境变量配置文件，如果不存在
+  # 创建环境变量配置文件, 如果不存在
   home.activation.create-zshrc-credentials = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     file=${config.xdg.configHome}/zsh/.zshrc-credentials
     if [ ! -f "$file" ]; then

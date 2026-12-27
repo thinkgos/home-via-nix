@@ -12,7 +12,7 @@
     # https://ghostty.org/docs/config/reference
     settings = {
       keybind = [
-        # 全局热键：下拉终端,
+        # 全局热键:下拉终端,
 
         # GNOME 不支持wlr-layer-shell
         # BUG: hyprland中, 暂时有bug, 目前ghostty这边非全局按键下正常, hyprland按键也是正常, 就是消息发不过来.

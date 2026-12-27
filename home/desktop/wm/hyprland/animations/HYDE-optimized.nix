@@ -27,7 +27,7 @@
       "softAcDecel, 0.20, 0.20, 0.15, 1"
       "md2, 0.30, 0, 0.15, 1"
       "OutBack, 0.28, 1.40, 0.58, 1"
-      # 注意：原配置中有两个 easeInOutCirc，这里保留了后面那个较新的定义
+      # 注意:原配置中有两个 easeInOutCirc, 这里保留了后面那个较新的定义
       "easeInOutCirc_alt, 0.78, 0, 0.15, 1"
     ];
 

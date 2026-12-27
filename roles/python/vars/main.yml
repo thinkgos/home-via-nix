@@ -2,10 +2,10 @@
 # 每个 entry 支持以下字段:
 #   name:    工具名(必填)
 #   package: PyPI 包名(默认同 name)
-#   version: 版本约束，如 ">=0.4"
-#   python:  指定 Python 版本，如 "3.12"
+#   version: 版本约束, 如 ">=0.4"
+#   python:  指定 Python 版本, 如 "3.12"
 #   with:    注入同一环境的额外包列表
-#   extras:  安装 extras，如 ["default"]
+#   extras:  安装 extras, 如 ["default"]
 #   state:   present(默认) | absent
 
 python_manager: ~/.nix-profile/bin/uv

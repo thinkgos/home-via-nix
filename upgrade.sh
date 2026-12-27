@@ -71,8 +71,8 @@ log::info "升级 apt 系统包..."
 sudo apt update
 sudo apt upgrade -y
 
-# root 登录环境下升级系统 profile 中的 Nix（多用户安装）
-# sudo -i 会重置环境，需显式转发代理变量
+# root 登录环境下升级系统 profile 中的 Nix(多用户安装)
+# sudo -i 会重置环境, 需显式转发代理变量
 if has_installed nix; then
 	log::info "升级 Nix root..."
 	sudo -i env \

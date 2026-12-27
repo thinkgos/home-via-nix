@@ -22,7 +22,7 @@ in
     # Optional configuration in nix syntax, see config.toml for available options
     # settings = { };
   };
-  # 创建默认配置文件，如果不存在
+  # 创建默认配置文件, 如果不存在
   home.activation.create-lan-mouse-default-config = lib.mkIf enableLanMouse (
     lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       file=${config.xdg.configHome}/lan-mouse/config.toml

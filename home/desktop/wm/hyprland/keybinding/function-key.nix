@@ -33,7 +33,7 @@ in
           }
         ];
       }
-      # 持续性操作 (如音量、亮度调节) 需brightnessctl,wireplumber
+      # 持续性操作 (如音量, 亮度调节) 需brightnessctl,wireplumber
       # 声音调整 ✅
       {
         _args = [

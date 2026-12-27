@@ -13,9 +13,9 @@
   ];
 
   home.sessionVariables = {
-    # 强制 vcpkg 使用 Nix 提供的工具链，而不是去系统路径乱找
+    # 强制 vcpkg 使用 Nix 提供的工具链, 而不是去系统路径乱找
     VCPKG_FORCE_SYSTEM_BINARIES = "1";
-    # 建议将 vcpkg 数据存放在用户目录下，避免权限问题
+    # 建议将 vcpkg 数据存放在用户目录下, 避免权限问题
     VCPKG_ROOT = "$HOME/.vcpkg";
   };
 

@@ -52,7 +52,7 @@ while true; do
 	esac
 done
 
-# 如果有位置参数，覆盖视频壁纸目录
+# 如果有位置参数, 覆盖视频壁纸目录
 [ -n "${1:-}" ] && WALLPAPER_DIR="$1"
 
 log::debug "模式: $MODE, 视频壁纸目录: $WALLPAPER_DIR"

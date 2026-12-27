@@ -1,18 +1,18 @@
 #!/bin/bash
 
 _CLR_RESET="\033[0m"
-_CLR_TIME="\033[0;90m"  # 暗灰 — 时间戳
+_CLR_TIME="\033[0;90m"  # 暗灰 -- 时间戳
 _CLR_DEBUG="\033[0;36m" # 青色
 _CLR_INFO="\033[0;32m"  # 绿色
 _CLR_WARN="\033[0;33m"  # 橙黄
 _CLR_ERROR="\033[0;31m" # 红色
 _CLR_FATAL="\033[1;35m" # 洋红 + 粗体
 
-_CLR_MSG_DEBUG="\033[0;90m" # 暗灰 — debug 消息降噪
-_CLR_MSG_INFO="\033[0m"     # 默认白 — info 消息
-_CLR_MSG_WARN="\033[0;33m"  # 橙黄 — warn 消息
-_CLR_MSG_ERROR="\033[0;31m" # 红色 — error 消息
-_CLR_MSG_FATAL="\033[1;35m" # 洋红粗体 — fatal 消息
+_CLR_MSG_DEBUG="\033[0;90m" # 暗灰 -- debug 消息降噪
+_CLR_MSG_INFO="\033[0m"     # 默认白 -- info 消息
+_CLR_MSG_WARN="\033[0;33m"  # 橙黄 -- warn 消息
+_CLR_MSG_ERROR="\033[0;31m" # 红色 -- error 消息
+_CLR_MSG_FATAL="\033[1;35m" # 洋红粗体 -- fatal 消息
 
 # 日志级别: DEBUG(0) INFO(1) WARN(2) ERROR(3) FATAL(4)
 _LOG_LEVEL="${LOG_LEVEL:-1}"

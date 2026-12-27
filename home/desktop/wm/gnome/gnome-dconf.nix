@@ -12,8 +12,8 @@
   # dconf2nix: https://github.com/nix-community/dconf2nix
   # gvariant: https://github.com/nix-community/home-manager/blob/master/modules/lib/gvariant.nix
   dconf.settings = with lib.hm.gvariant; {
-    # 查看相关配置： gsettings list-recursively org.gnome.xxx.xx
-    # 导出路径具体的配置： dconf dump /org/xx/xx > xx.settings
+    # 查看相关配置: gsettings list-recursively org.gnome.xxx.xx
+    # 导出路径具体的配置: dconf dump /org/xx/xx > xx.settings
     # 监听配置变化: dconf watch /org/xx/xx
 
     "org/gnome/desktop/privacy" = {

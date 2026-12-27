@@ -38,7 +38,7 @@
       action.spawn = [
         "sh"
         "-c"
-        ''${pkgs.zenity}/bin/zenity --question --text="确定要重启吗？" && /bin/systemctl reboot''
+        ''${pkgs.zenity}/bin/zenity --question --text="确定要重启吗?" && /bin/systemctl reboot''
       ];
       repeat = false;
       hotkey-overlay.title = "重启系统";

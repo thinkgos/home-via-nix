@@ -77,7 +77,7 @@ while true; do
 	esac
 done
 
-# 如果有位置参数，覆盖壁纸目录
+# 如果有位置参数, 覆盖壁纸目录
 [ -n "${1:-}" ] && WALLPAPER_DIR="$1"
 
 log::debug "模式: $MODE, 壁纸目录: $WALLPAPER_DIR"
@@ -94,7 +94,7 @@ FULL_PATH=""
 
 case "$MODE" in
 side)
-	# 构建传给 picker 的显示内容(显示文件名，携带图标)
+	# 构建传给 picker 的显示内容(显示文件名, 携带图标)
 	INDEX=$(
 		for p in "${PATHS[@]}"; do
 			echo -en "$(basename "$p")\0icon\x1f$p\n"

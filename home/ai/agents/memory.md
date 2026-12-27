@@ -4,7 +4,7 @@ When checking the latest API usage for third-party libraries or frameworks, prio
 
 Use ASCII/half-width punctuation only; disallow full-width CJK equivalents:
 
-- Allowed: `, . ; : ? ! () "" -- ...`
+- Allowed: `, . ; : ? ! () "" · -- ...`
 - Disallowed: `， 、 。 ； ： ？ ！ （ ） “ ” 「 」 —— ……`
 
 <!-- rtk-instructions v2 -->

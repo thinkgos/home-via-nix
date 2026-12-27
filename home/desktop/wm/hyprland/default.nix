@@ -252,7 +252,7 @@ in
     "L+ %h/.config/systemd/user/xdg-desktop-portal-gtk.service - - - - %h/.nix-profile/share/systemd/user/xdg-desktop-portal-gtk.service"
   ];
 
-  # 创建扩展配置文件，如果不存在
+  # 创建扩展配置文件, 如果不存在
   home.activation.create-hyprland-config-extra = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     file=${config.xdg.configHome}/hypr/hyprland-extra.lua
     if [ ! -f "$file" ]; then
