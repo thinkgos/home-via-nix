@@ -1,10 +1,13 @@
 #!/bin/bash
 
+source $(cd "$(dirname "${BASH_SOURCE[0]}")/../../lib/" && pwd)/log4sh.sh
+
 #! zswap 配置
 #
 # 修改 /etc/default/grub 中的 GRUB_CMDLINE_LINUX_DEFAULT 参数增加以下 zswap 配置, 后执行 sudo update-grub2
 # zswap.enabled=1 zswap.compressor=zstd zswap.zpool=zsmalloc zswap.max_pool_percent=20
 
+log::info "配置最大文件数限制规则..."
 sudo tee /etc/security/limits.d/99-max-files.conf >/dev/null <<'EOF'
 * soft nofile 1048576
 * hard nofile 1048576
@@ -19,11 +22,12 @@ vm.swappiness=20
 vm.vfs_cache_pressure=50
 EOF
 
-# 调整 core dump 放在 /var/crash 目录下
+log::info "调整 core dump 放在 /var/crash 目录下..."
 sudo tee /etc/sysctl.d/99-core.conf >/dev/null <<'EOF'
 kernel.core_pattern = /var/crash/core.%e.%p.%t
 EOF
 
+log::info "优化网络配置..."
 sudo tee /etc/sysctl.d/99-net.conf >/dev/null <<'EOF'
 # 启用 FQ (Fair Queueing) 队列调度算法(BBR 强依赖此算法)
 net.core.default_qdisc = fq
@@ -71,3 +75,8 @@ net.ipv4.tcp_syncookies = 1
 EOF
 
 sudo sysctl --system
+
+log::info "配置 /var/crash/* 定时清理..."
+sudo tee /etc/tmpfiles.d/clean-var-crash.conf >/dev/null <<EOF
+e /var/crash - - - 3d
+EOF
