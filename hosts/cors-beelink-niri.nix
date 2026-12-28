@@ -26,6 +26,10 @@ lib.recursiveUpdate (import ./preset.nix { inherit lib pkgs; }) {
     # "subtitleedit"
     # "ffsubsync"
     # "python313Packages.subliminal"
+    # 长编译
+    "opencode"
+    "sccache"
+    "kache"
   ];
   lang = [
     "go"

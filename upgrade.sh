@@ -96,10 +96,18 @@ else
 fi
 
 if has_installed flatpak; then
-	log::info "升级 flatpak user..."
+	log::info "升级 flatpak system/user..."
 	flatpak update --user -y
-	log::info "升级 flatpak system..."
 	flatpak update --system -y
+
+	log::info "清理 flatpak system/user..."
+	sudo flatpak uninstall --system --unused -y
+	flatpak uninstall --user --unused -y
+
+	log::info "清理 flatpak system/user..."
+	sudo flatpak repair
+	flatpak repair --user
+	sudo rm -rf /var/tmp/flatpak-cache-*
 else
 	log::info "未检测到 flatpak, 跳过升级"
 fi

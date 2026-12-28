@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  customize,
   ...
 }:
 {
@@ -9,10 +10,10 @@
     ./claude
     ./codex
     ./deepseek
-    ./opencode
     ./herdr
     ./mcp.nix
-  ];
+  ]
+  ++ lib.optional (builtins.elem "opencode" customize.apps) ./opencode;
 
   home.packages = with pkgs; [
     rtk # harness proxy

@@ -6,9 +6,9 @@ flathub_apps:
     description: 微信
   - name: com.dingtalk.DingTalk
     description: 钉钉
-  - name: org.nickvision.tubeconverter
-    description: yt-dlp frontend (Parabolic)
   - name: io.github.seadve.Kooha
     description: Kooha屏幕录制
-  - name: com.github.gmg137.netease-cloud-music-gtk
-    description: 网易云音乐GTK客户端
+  # - name: com.github.gmg137.netease-cloud-music-gtk
+  #   description: 网易云音乐GTK客户端
+  # - name: org.nickvision.tubeconverter
+  #   description: yt-dlp frontend (Parabolic)

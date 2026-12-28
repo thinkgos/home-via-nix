@@ -18,13 +18,17 @@ lib.recursiveUpdate (import ./preset.nix { inherit lib pkgs; }) {
     # "yt-dlp"
     # "wayvnc"
     # "sunshine"
-    "obs-studio"
+    # "obs-studio"
     # 视频剪辑
     # "aegisub"
     # "subtitlecomposer"
     # "subtitleedit"
     # "ffsubsync"
     # "python313Packages.subliminal"
+    # 长编译
+    "opencode"
+    "sccache"
+    "kache"
   ];
   lang = [
     "go"

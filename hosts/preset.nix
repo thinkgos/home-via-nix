@@ -43,6 +43,10 @@
     # "subtitleedit"
     # "ffsubsync"
     # "python313Packages.subliminal"
+    # 长编译
+    # "opencode"
+    # "sccache"
+    # "kache"
   ];
   lang = [
     # "go"
