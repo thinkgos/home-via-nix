@@ -62,8 +62,8 @@
       };
 
       build = {
-        rustc-wrapper = "${pkgs.kache}/bin/kache";
-        # rustc-wrapper = "${pkgs.sccache}/bin/sccache";
+        rustc-wrapper = "kache";
+        # rustc-wrapper = "sccache";
         # target.x86_64-unknown-linux-gnu = {
         #   linker = "clang";
         #   rustflags = [
@@ -79,7 +79,7 @@
         build-fast = [
           "build"
           "--config"
-          "build.rustc-wrapper=\"${pkgs.sccache}/bin/sccache\""
+          "build.rustc-wrapper=\"sccache\""
           "--config"
           "target.x86_64-unknown-linux-gnu.linker=\"clang\""
           "--config"
@@ -88,7 +88,7 @@
         install-fast = [
           "install"
           "--config"
-          "build.rustc-wrapper=\"${pkgs.sccache}/bin/sccache\""
+          "build.rustc-wrapper=\"sccache\""
           "--config"
           "target.x86_64-unknown-linux-gnu.linker=\"clang\""
           "--config"
@@ -97,7 +97,7 @@
         run-fast = [
           "run"
           "--config"
-          "build.rustc-wrapper=\"${pkgs.sccache}/bin/sccache\""
+          "build.rustc-wrapper=\"sccache\""
           "--config"
           "target.x86_64-unknown-linux-gnu.linker=\"clang\""
           "--config"
@@ -106,7 +106,7 @@
         build-faster = [
           "build"
           "--config"
-          "build.rustc-wrapper=\"${pkgs.kache}/bin/kache\""
+          "build.rustc-wrapper=\"kache\""
           "--config"
           "target.x86_64-unknown-linux-gnu.linker=\"clang\""
           "--config"
@@ -115,7 +115,7 @@
         install-faster = [
           "install"
           "--config"
-          "build.rustc-wrapper=\"${pkgs.kache}/bin/kache\""
+          "build.rustc-wrapper=\"kache\""
           "--config"
           "target.x86_64-unknown-linux-gnu.linker=\"clang\""
           "--config"
@@ -124,7 +124,7 @@
         run-faster = [
           "run"
           "--config"
-          "build.rustc-wrapper=\"${pkgs.kache}/bin/kache\""
+          "build.rustc-wrapper=\"kache\""
           "--config"
           "target.x86_64-unknown-linux-gnu.linker=\"clang\""
           "--config"

@@ -47,6 +47,7 @@
     # "opencode"
     # "sccache"
     # "kache"
+    # "goup-rs"
   ];
   lang = [
     # "go"

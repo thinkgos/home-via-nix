@@ -30,6 +30,7 @@ lib.recursiveUpdate (import ./preset.nix { inherit lib pkgs; }) {
     "opencode"
     "sccache"
     "kache"
+    "goup-rs"
   ];
   lang = [
     "go"
