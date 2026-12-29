@@ -6,14 +6,14 @@
 }:
 {
   home.packages = with pkgs; [
-    codegraph # Pre-indexed code knowledge graph for AI coding agents
+    # codegraph # Pre-indexed code knowledge graph for AI coding agents
   ];
   programs.mcp = {
     enable = true;
     servers = {
       codegraph = {
         enabled = true;
-        command = "${pkgs.codegraph}/bin/codegraph";
+        command = "codegraph";
         args = [
           "serve"
           "--mcp"

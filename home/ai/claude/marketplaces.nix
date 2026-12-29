@@ -4,4 +4,6 @@
   pkgs,
   ...
 }:
-{ }
+{
+  ponytail-marketplace = pkgs.npins-ponytail;
+}

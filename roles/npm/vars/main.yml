@@ -12,3 +12,5 @@ npm_apps:
     package: "@drawio/mcp"
   - name: caveman
     package: "@caveman-ai/cli"
+  - name: codegraph
+    package: "@colbymchenry/codegraph"

@@ -45,7 +45,8 @@
     "code-review@claude-plugins-official" = true;
     "playwright@claude-plugins-official" = true;
     "caveman@anthropic-plugin-directory" = true;
-    # "context7@claude-plugins-official" = true; # use cli+skill
+    # "context7@claude-plugins-official" = true; # use cli+skill instead.
+    "ponytail@ponytail-marketplace" = true;
   };
   hooks = import ./hooks.nix { inherit config lib pkgs; };
   permissions = import ./permissions.nix { };

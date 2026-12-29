@@ -13,7 +13,7 @@
     # 配置路径, 默认~/.claude
     configDir = "${config.home.homeDirectory}/.claude";
     # 配置是否可变.
-    mutableSettings = false;
+    mutableSettings = true;
     # 自定义output styles
     outputStyles = { };
     settings = import ./settings { inherit config lib pkgs; };
