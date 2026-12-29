@@ -45,11 +45,19 @@
 
   # 解决 codex pluins 暂时不支持软链接
   # @./plugins.nix
-  home.activation.copy-plugins-to-local = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    wtdst=${config.home.homeDirectory}/.codex/plugins/cache/home-manager/worktrunk-markers/local
-    rm -rf "$wtdst"
-    mkdir -p "$wtdst"
-    cp -af "${pkgs.npins-worktrunk}/plugins/worktrunk-markers/." "$wtdst"
-    chmod -R u+w "$wtdst/." 2>/dev/null || true
+  # codex plugin add ponytail@ponytail
+  # codex plugin add worktrunk-markers@worktrunk
+  home.activation.active-codex-plugins-as-local = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    copy_plugin_as_local() {
+      local src=$1 dest_path=$2
+      local dest="${config.home.homeDirectory}/.codex/plugins/cache/$dest_path"
+      rm -rf "$dest"
+      mkdir -p "$dest"
+      cp -af "$src/." "$dest"
+      chmod -R u+w "$dest/." 2>/dev/null || true
+    }
+
+    copy_plugin_as_local "${pkgs.npins-worktrunk}/plugins/worktrunk-markers" "worktrunk/worktrunk-markers/local"
+    copy_plugin_as_local "${pkgs.npins-ponytail}" "ponytail/ponytail/local"
   '';
 }

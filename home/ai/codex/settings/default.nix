@@ -25,9 +25,13 @@
   #   ignore_rules = [ ];
   #   required_on_models = [ ];
   # };
-  plugins = [
-    { "worktrunk-markers@home-manager".enabled = true; }
-  ];
+  plugins = {
+    # "worktrunk-markers@home-manager".enabled = true;
+    # "ponytail@home-manager".enabled = true;
+
+    "worktrunk-markers@worktrunk".enabled = true;
+    "ponytail@ponytail".enabled = true;
+  };
   desktop = import ./desktop.nix { };
   features = {
     local_thread_store_compression = true;

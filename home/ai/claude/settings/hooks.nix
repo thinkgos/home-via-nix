@@ -5,6 +5,7 @@
   ...
 }:
 {
+  # worktrunk 的 hook 由 @home/programs/git/worktrunk.nix 定义
   SessionStart = [ ];
   PreToolUse = [
     {
