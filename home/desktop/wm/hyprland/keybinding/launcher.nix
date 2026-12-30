@@ -50,7 +50,7 @@ in
       {
         _args = [
           (mkLuaInline ''mod .. " + B"'')
-          (mkLuaInline ''hl.dsp.exec_cmd("google-chrome-stable")'')
+          (mkLuaInline ''hl.dsp.exec_cmd("${pkgs.google-chrome}/bin/google-chrome-stable")'')
           { description = "启动浏览器"; }
         ];
       }

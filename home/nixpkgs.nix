@@ -12,5 +12,6 @@
       "albert"
       "claude-code"
       "rtk"
+      "google-chrome"
     ];
 }

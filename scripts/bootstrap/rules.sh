@@ -11,7 +11,6 @@ EOF
 
 # codex 沙箱问题, codex打包了bubblewrap, 需要nix中bubblewrap的apparmor规则
 log::info "配置 bubblewrap apparmor 规则..."
-
 sudo tee /etc/apparmor.d/local-nix-bwrap >/dev/null <<'EOF'
 abi <abi/4.0>,
 include <tunables/global>
@@ -22,3 +21,13 @@ profile local-nix-bwrap /nix/store/*-bubblewrap-*/bin/bwrap flags=(unconfined) {
 }
 EOF
 sudo apparmor_parser -r /etc/apparmor.d/local-nix-bwrap
+
+log::info "配置 google chrome 规则..."
+sudo tee /etc/apparmor.d/nix-google-chrome >/dev/null <<'EOF'
+abi <abi/4.0>,
+include <tunables/global>
+profile nix-google-chrome /nix/store/*-google-chrome-*/share/google/chrome/chrome flags=(unconfined) {
+  userns,
+}
+EOF
+sudo apparmor_parser -r /etc/apparmor.d/nix-google-chrome

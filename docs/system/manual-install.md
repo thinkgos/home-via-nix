@@ -2,7 +2,6 @@
 
 由于一些软件是商业软件或特殊限制, 需要从手动或从系统中安装.
 
-- [`chrome`](https://www.google.com/intl/zh-CN/chrome/) 浏览器
 - [`virtualbox`](https://www.virtualbox.org) 虚拟机
 - [`wireshark`](https://www.wireshark.org) 网络分析工具
 - [`vnc-viewer`](https://www.realvnc.com/en/connect/download/viewer/) VNC客户端

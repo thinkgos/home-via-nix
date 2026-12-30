@@ -54,7 +54,7 @@
       hotkey-overlay.title = "启动文件管理器";
     };
     "Mod+B" = {
-      action.spawn = [ "google-chrome-stable" ];
+      action.spawn = [ "${pkgs.google-chrome}/bin/google-chrome-stable" ];
       repeat = false;
       hotkey-overlay.title = "启动浏览器";
     };
