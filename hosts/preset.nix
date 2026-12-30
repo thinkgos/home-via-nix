@@ -2,7 +2,7 @@
 #! NOTE: 对象会深度合并, 数组会被替换.
 
 # theme/icon/cursor:
-# ls $(nix build nixpkgs#orchis-theme --no-link --print-out-paths)/share/[themes/icons/cursors]
+# ls $(nix build nixpkgs#[name] --no-link --print-out-paths)/share/[themes/icons/cursors]
 { lib, pkgs }:
 {
   username = "";
@@ -44,6 +44,7 @@
     # "ffsubsync"
     # "python313Packages.subliminal"
     # 长编译
+    # "deepseek"
     # "opencode"
     # "sccache"
     # "kache"

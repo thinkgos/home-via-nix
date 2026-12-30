@@ -33,4 +33,29 @@
   # https://github.com/upstash/context7
   context7-cli = "${pkgs.ctx7}//share/skills/ctx7/context7-cli";
   find-docs = "${pkgs.ctx7}//share/skills/ctx7/find-docs";
+
+  # caveman
+  # https://github.com/JuliusBrussee/caveman
+  cavecrew = "${pkgs.npins-caveman}/skills/cavecrew";
+  caveman-commit = "${pkgs.npins-caveman}/skills/caveman-commit";
+  caveman-compress = "${pkgs.npins-caveman}/skills/caveman-compress";
+  caveman-discover = "${pkgs.npins-caveman}/skills/caveman-discover";
+  caveman-evidence-review = "${pkgs.npins-caveman}/skills/caveman-evidence-review";
+  caveman-explore = "${pkgs.npins-caveman}/skills/caveman-explore";
+  caveman-help = "${pkgs.npins-caveman}/skills/caveman-help";
+  caveman-learn = "${pkgs.npins-caveman}/skills/caveman-learn";
+  caveman-manage = "${pkgs.npins-caveman}/skills/caveman-manage";
+  caveman-optimize = "${pkgs.npins-caveman}/skills/caveman-optimize";
+  caveman-review = "${pkgs.npins-caveman}/skills/caveman-review";
+  caveman-setup = "${pkgs.npins-caveman}/skills/caveman-setup";
+  caveman-stats = "${pkgs.npins-caveman}/skills/caveman-stats";
+  caveman = "${pkgs.npins-caveman}/skills/caveman";
+  investigate-first = "${pkgs.npins-caveman}/skills/investigate-first";
+  lean-build = "${pkgs.npins-caveman}/skills/lean-build";
+  megacave = "${pkgs.npins-caveman}/skills/megacave";
+  migration = "${pkgs.npins-caveman}/skills/migration";
+  safe-refactor = "${pkgs.npins-caveman}/skills/safe-refactor";
+  surgical-patch = "${pkgs.npins-caveman}/skills/surgical-patch";
+  ultracave = "${pkgs.npins-caveman}/skills/ultracave";
+  verify-and-stop = "${pkgs.npins-caveman}/skills/verify-and-stop";
 }

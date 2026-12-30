@@ -9,10 +9,10 @@
   imports = [
     ./claude
     ./codex
-    ./deepseek
     ./herdr
     ./mcp.nix
   ]
+  ++ lib.optional (builtins.elem "deepseek" customize.apps) ./deepseek
   ++ lib.optional (builtins.elem "opencode" customize.apps) ./opencode;
 
   home.packages = with pkgs; [

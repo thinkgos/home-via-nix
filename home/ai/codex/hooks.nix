@@ -5,21 +5,20 @@
   ...
 }:
 {
-  # SessionStart = [
-  #   {
-  #     # https://docs.caveman.so/caveman/installation
-  #     # npx -y github:JuliusBrussee/caveman -- --only codex
-  #     matcher = "startup|resume|clear|compact";
-  #     hooks = [
-  #       {
-  #         type = "command";
-  #         command = ''${pkgs.nodejs}/bin/node "${config.home.homeDirectory}/.codex/caveman/hooks/codex-sessionstart.js"'';
-  #         timeout = 5;
-  #         statusMessage = "Loading caveman mode";
-  #       }
-  #     ];
-  #   }
-  # ];
+  SessionStart = [
+    {
+      # https://docs.caveman.so/caveman/installation
+      matcher = "startup|resume|clear|compact|fork";
+      hooks = [
+        {
+          type = "command";
+          command = ''${pkgs.nodejs}/bin/node "${pkgs.npins-caveman}/.codex/codex-sessionstart.js"'';
+          timeout = 5;
+          statusMessage = "Loading caveman mode";
+        }
+      ];
+    }
+  ];
   PreToolUse = [
     {
       matcher = "^Bash$";

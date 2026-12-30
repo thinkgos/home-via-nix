@@ -26,6 +26,7 @@ lib.recursiveUpdate (import ./preset.nix { inherit lib pkgs; }) {
     # "ffsubsync"
     # "python313Packages.subliminal"
     # 长编译
+    "deepseek"
     "opencode"
     "sccache"
     "kache"

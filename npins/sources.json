@@ -1,5 +1,21 @@
 {
   "pins": {
+    "caveman": {
+      "type": "GitRelease",
+      "repository": {
+        "type": "GitHub",
+        "owner": "JuliusBrussee",
+        "repo": "caveman"
+      },
+      "pre_releases": false,
+      "version_upper_bound": null,
+      "release_prefix": null,
+      "submodules": false,
+      "version": "v5.1.0",
+      "revision": "10715b5f423f79393c5a4b34730d6ba4b34003e8",
+      "url": "https://api.github.com/repos/JuliusBrussee/caveman/tarball/refs/tags/v5.1.0",
+      "hash": "sha256-T985t1rbKbHstrs1xBmtq82B/BQuDJfwtVyd2DZpQDA="
+    },
     "ghostty-cursor-shaders": {
       "type": "Git",
       "repository": {
