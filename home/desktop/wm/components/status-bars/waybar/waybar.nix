@@ -274,10 +274,10 @@
         };
         # 网络 ✅
         network = {
-          interval = 3;
+          interval = 10;
           format = "{ifname}";
-          format-wifi = "{icon}  {bandwidthUpBytes}  {bandwidthDownBytes}";
-          format-ethernet = "󰈁  {bandwidthUpBytes}  {bandwidthDownBytes}";
+          format-wifi = "{icon} 󰓅 {linkSpeed}";
+          format-ethernet = "󰈁 󰓅 {linkSpeed}";
 
           # format = "{ifname}";
           # format-wifi = "{icon}";
@@ -285,7 +285,7 @@
           format-disconnected = "󰈂";
           format-linked = "󰈁 {ifname} (No IP)";
           tooltip = true;
-          tooltip-format = "{ipaddr}  {bandwidthUpBits}  {bandwidthDownBits}";
+          tooltip-format = "{ipaddr}  {bandwidthUpBytes}  {bandwidthDownBytes}";
           tooltip-format-wifi = "{essid} {icon} {signalStrength}%\n-----------------------\n\nIP: {ipaddr}\nGateway: {gwaddr}\nNetmask: {netmask}";
           tooltip-format-ethernet = "󰌘 {ifname}\n-----------------------\n\nIP: {ipaddr}\nGateway: {gwaddr}\nNetmask: {netmask}";
           tooltip-format-disconnected = "󰌙 Disconnected";
