@@ -59,7 +59,7 @@
       hotkey-overlay.title = "启动浏览器";
     };
     "Mod+P" = {
-      action.spawn = [ "code" ];
+      action.spawn = [ "${pkgs.vscode}/bin/code" ];
       repeat = false;
       hotkey-overlay.title = "启动code";
     };

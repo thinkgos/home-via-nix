@@ -57,7 +57,7 @@ in
       {
         _args = [
           (mkLuaInline ''mod .. " + P"'')
-          (mkLuaInline ''hl.dsp.exec_cmd("code")'')
+          (mkLuaInline ''hl.dsp.exec_cmd("${pkgs.vscode}/bin/code")'')
           { description = "启动code"; }
         ];
       }

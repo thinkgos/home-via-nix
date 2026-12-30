@@ -141,7 +141,7 @@
     };
     "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom3" = {
       name = "ide";
-      command = "/bin/sh -c 'code'";
+      command = "/bin/sh -c '${pkgs.vscode}/bin/code'";
       binding = "<Super>p";
     };
   };
