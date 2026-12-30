@@ -11,6 +11,8 @@
       "sublimetext4"
       "albert"
       "claude-code"
+      "chatgpt"
+      "chatgpt-primary-runtime"
       "rtk"
       "google-chrome"
       "vscode"

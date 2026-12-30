@@ -42,3 +42,14 @@ profile nix-vscode /nix/store/*-vscode-*/lib/vscode/code flags=(unconfined) {
 }
 EOF
 sudo apparmor_parser -r /etc/apparmor.d/nix-vscode
+
+log::info "配置 chatgpt 规则..."
+sudo tee /etc/apparmor.d/nix-chatgpt >/dev/null <<'EOF'
+abi <abi/4.0>,
+include <tunables/global>
+
+profile nix-vscode /nix/store/*-chatgpt-*/bin/chatgpt flags=(unconfined) {
+  userns,
+}
+EOF
+sudo apparmor_parser -r /etc/apparmor.d/nix-chatgpt
