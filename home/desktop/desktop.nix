@@ -19,6 +19,7 @@
     ./editor/editor.nix
     ./programs/programs.nix
     ./browser/browser.nix
+    ./ai/ai.nix
     ./wm/wm.nix
   ];
 }

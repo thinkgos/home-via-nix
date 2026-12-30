@@ -13,5 +13,6 @@
       "claude-code"
       "rtk"
       "google-chrome"
+      "vscode"
     ];
 }

@@ -29,6 +29,7 @@ lib.recursiveUpdate (import ./preset.nix { inherit lib pkgs; }) {
     # 长编译
     "deepseek"
     "opencode"
+    "chatgpt"
     "sccache"
     "kache"
     "goup-rs"
