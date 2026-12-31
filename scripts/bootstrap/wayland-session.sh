@@ -47,7 +47,7 @@ if [ -z "$SESSION" ]; then
 	exit 1
 fi
 
-log::info "安装sddm桌面登录..."
+log::info "安装 greeter, 使用 sddm..."
 
 #* ubuntu 26.04没有xorg xserver-xorg, 导致sddm起不来. 补一下.
 
