@@ -52,8 +52,8 @@ ACTION=="add", SUBSYSTEM=="backlight", RUN+="/bin/chgrp video /sys/class/backlig
 ACTION=="add", SUBSYSTEM=="backlight", RUN+="/bin/chmod g+w /sys/class/backlight/%k/brightness"
 EOF
 
-sudo udevadm control --reload-rules && sudo udevadm trigger
+sudo udevadm control --reload-rules && sudo udevadm trigger --action=add --subsystem-match=backlight
 sudo systemctl daemon-reload
 sudo systemctl reload dbus
 sudo systemctl enable swayosd-libinput-backend.service
-sudo systemctl start swayosd-libinput-backend.service
+sudo systemctl restart swayosd-libinput-backend.service
