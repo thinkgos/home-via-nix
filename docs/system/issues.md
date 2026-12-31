@@ -46,22 +46,6 @@ echo "kernel.apparmor_restrict_unprivileged_userns=0" | sudo tee /etc/sysctl.d/6
 LANG=C xdg-user-dirs-gtk-update
 ```
 
-## GNOME
-
-### 1. 禁用用户级IBus
-
-```shell
-systemctl --user mask org.freedesktop.IBus.session.GNOME.service
-```
-
-### 2. 远程桌面在无显示器时无法使用
-
-```shell
-gsettings set org.gnome.desktop.remote-desktop.rdp screen-share-mode 'extend'
-```
-
-**NOTE**: 远程桌面在无显示器时无法使用, 需要在图形界面先进行登陆.(核心原因, 缺少图形会话)
-
 ## Hyprland
 
 ### 1. 安装sddm启动hyprland出现白色面板

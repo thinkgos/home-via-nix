@@ -55,7 +55,6 @@
 │   │   ├── programs/         # 图形程序(obs-studio,yt-dlp,cava,视频剪辑,share-desktop 等)
 │   │   ├── terminal/         # 终端模拟器(alacritty,ghostty,kitty,wezterm,warp-terminal)
 │   │   ├── wm/               # 窗口管理器
-│   │   │   ├── gnome/        # GNOME 配置
 │   │   │   ├── hyprland/     # Hyprland 配置(动画,快捷键,插件等)
 │   │   │   ├── niri/         # Niri 配置
 │   │   │   ├── packages/     # WM 环境包(hyprland/niri)
@@ -116,7 +115,7 @@
   - `username`:主目录所有者
   - `theme` / `icon` / `cursor`:全局主题配置(来自 preset.nix)
   - `desktop`:`null` 或 attrset, 启用图形模块
-    - `window`:窗口管理器类型(如 "hyprland","gnome","niri")
+    - `window`:窗口管理器类型(如 "hyprland","niri")
     - `window-version`:版本标识符
     - `monitor-primary` / `monitor-secondary`:显示器标识
   - `components`:组件列表(如 "lan-mouse","deskflow")

@@ -5,8 +5,6 @@
 - [`virtualbox`](https://www.virtualbox.org) 虚拟机
 - [`wireshark`](https://www.wireshark.org) 网络分析工具
 - [`AppImageLauncher`](https://github.com/TheAssassin/AppImageLauncher) AppImage 管理工具
-- GNOME
-  - [`gnome-browser-connector`](https://extensions.gnome.org) GNOME浏览器连接器
 - Other
   - [`UltraISO`](https://www.ezbsystems.com/ultraiso/) ISO工具
   - [`ventoy`](https://www.ventoy.net/cn/index.html) 多系统启动盘工具
