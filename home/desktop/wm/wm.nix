@@ -10,12 +10,10 @@ let
 in
 {
   imports = [
-    # hyprland, niri, gnome(Deprecated)
+    # hyprland, niri
     ./${customize.desktop.window}
-  ]
-  ++ lib.optional (
-    customize.desktop.window == "hyprland" || customize.desktop.window == "niri"
-  ) ./components/components.nix; # 组件库
+    ./desktop-shell
+  ];
 
   home.packages =
     with pkgs;
