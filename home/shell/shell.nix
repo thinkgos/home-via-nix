@@ -2,13 +2,14 @@
   config,
   lib,
   pkgs,
+  customize,
   ...
 }:
 {
   imports = [
     ./zsh.nix
-    ./nushell/nushell.nix
-  ];
+  ]
+  ++ lib.optional (builtins.elem "nushell" customize.apps) ./nushell/nushell.nix;
 
   home.sessionVariables = {
     BAT_PAGER = "less -r";

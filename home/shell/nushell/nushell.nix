@@ -2,12 +2,11 @@
   config,
   lib,
   pkgs,
-  customize,
   ...
 }:
 {
   programs.nushell = {
-    enable = builtins.elem "nushell" customize.apps;
+    enable = true;
     shellAliases = {
 
     };

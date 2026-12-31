@@ -10,10 +10,10 @@
     ./share-desktop.nix
     ./share-input.nix
     ./cava/cava.nix
-    ./yt-dlp.nix
     ./video-clip.nix
   ]
-  ++ lib.optional (builtins.elem "obs-studio" customize.apps) ./obs-studio.nix;
+  ++ lib.optional (builtins.elem "obs-studio" customize.apps) ./obs-studio.nix
+  ++ lib.optional (builtins.elem "yt-dlp" customize.lang) ./yt-dlp.nix;
 
   home.packages = with pkgs; [
     zenity # 用于命令行或脚本弹出对话框
