@@ -75,62 +75,33 @@
 
       net.git-fetch-with-cli = false;
 
-      alias = {
-        build-fast = [
-          "build"
-          "--config"
-          "build.rustc-wrapper=\"sccache\""
-          "--config"
-          "target.x86_64-unknown-linux-gnu.linker=\"clang\""
-          "--config"
-          "target.x86_64-unknown-linux-gnu.rustflags=[\"-C\", \"link-arg=-fuse-ld=mold\"]"
-        ];
-        install-fast = [
-          "install"
-          "--config"
-          "build.rustc-wrapper=\"sccache\""
-          "--config"
-          "target.x86_64-unknown-linux-gnu.linker=\"clang\""
-          "--config"
-          "target.x86_64-unknown-linux-gnu.rustflags=[\"-C\", \"link-arg=-fuse-ld=mold\"]"
-        ];
-        run-fast = [
-          "run"
-          "--config"
-          "build.rustc-wrapper=\"sccache\""
-          "--config"
-          "target.x86_64-unknown-linux-gnu.linker=\"clang\""
-          "--config"
-          "target.x86_64-unknown-linux-gnu.rustflags=[\"-C\", \"link-arg=-fuse-ld=mold\"]"
-        ];
-        build-faster = [
-          "build"
-          "--config"
-          "build.rustc-wrapper=\"kache\""
-          "--config"
-          "target.x86_64-unknown-linux-gnu.linker=\"clang\""
-          "--config"
-          "target.x86_64-unknown-linux-gnu.rustflags=[\"-C\", \"link-arg=-fuse-ld=mold\"]"
-        ];
-        install-faster = [
-          "install"
-          "--config"
-          "build.rustc-wrapper=\"kache\""
-          "--config"
-          "target.x86_64-unknown-linux-gnu.linker=\"clang\""
-          "--config"
-          "target.x86_64-unknown-linux-gnu.rustflags=[\"-C\", \"link-arg=-fuse-ld=mold\"]"
-        ];
-        run-faster = [
-          "run"
-          "--config"
-          "build.rustc-wrapper=\"kache\""
-          "--config"
-          "target.x86_64-unknown-linux-gnu.linker=\"clang\""
-          "--config"
-          "target.x86_64-unknown-linux-gnu.rustflags=[\"-C\", \"link-arg=-fuse-ld=mold\"]"
-        ];
-      };
+      alias =
+        let
+          via-sccache = [
+            "--config"
+            "build.rustc-wrapper=\"sccache\""
+            "--config"
+            "target.x86_64-unknown-linux-gnu.linker=\"clang\""
+            "--config"
+            "target.x86_64-unknown-linux-gnu.rustflags=[\"-C\", \"link-arg=-fuse-ld=mold\"]"
+          ];
+          via-kache = [
+            "--config"
+            "build.rustc-wrapper=\"kache\""
+            "--config"
+            "target.x86_64-unknown-linux-gnu.linker=\"clang\""
+            "--config"
+            "target.x86_64-unknown-linux-gnu.rustflags=[\"-C\", \"link-arg=-fuse-ld=mold\"]"
+          ];
+        in
+        {
+          build-fast = [ "build" ] ++ via-sccache;
+          install-fast = [ "install" ] ++ via-sccache;
+          run-fast = [ "run" ] ++ via-sccache;
+          build-faster = [ "build" ] ++ via-kache;
+          install-faster = [ "install" ] ++ via-kache;
+          run-faster = [ "run" ] ++ via-kache;
+        };
     };
   };
 }

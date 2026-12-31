@@ -9,6 +9,7 @@ prefix_rule(
     "rtk",
     [
       "ctx7"
+      "cargo"
     ],
    ],
    decision = "allow",
