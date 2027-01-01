@@ -1,0 +1,19 @@
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+{
+  imports = [
+    ./password-store.nix
+    ./email.nix
+    ./screen-recorder.nix
+    ./screenshot.nix
+    ./terminal/terminal.nix
+    ./editor/editor.nix
+    ./programs/programs.nix
+    ./browser/browser.nix
+    ./ai/ai.nix
+  ];
+}
