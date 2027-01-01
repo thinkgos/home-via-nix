@@ -30,6 +30,7 @@
             [
               "hyprland/windowcount"
               "hyprland/workspaces"
+              "custom/weather"
               "group/monitor#drawer"
               "wlr/taskbar"
               "hyprland/window"
@@ -37,6 +38,7 @@
           else if customize.desktop.window == "niri" then
             [
               "niri/workspaces"
+              "custom/weather"
               "group/monitor#drawer"
               "wlr/taskbar"
               "niri/window"
@@ -46,7 +48,7 @@
 
             ];
         modules-center = [
-          "group/clock#drawer"
+          "clock"
           "custom/notification"
           "cava"
         ];
@@ -168,20 +170,6 @@
           tooltip = true;
           tooltip-format = "{used} / {total}\nAvail: {free} ({percentage_free}%)";
           on-click = "${pkgs.mission-center}/bin/missioncenter";
-        };
-
-        # 时钟组 ✅
-        "group/clock#drawer" = {
-          orientation = "inherit";
-          drawer = {
-            transition-duration = 500;
-            children-class = "not-clock";
-            transition-left-to-right = true;
-          };
-          modules = [
-            "clock"
-            "custom/weather"
-          ];
         };
 
         # 时钟 ✅

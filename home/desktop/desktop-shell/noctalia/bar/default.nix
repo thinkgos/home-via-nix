@@ -7,20 +7,23 @@
 }:
 {
   imports = [
-    ./widgets/clock.nix
-    ./widgets/workspaces.nix
-    ./widgets/sysmon.nix
-    ./widgets/taskbar.nix
     ./widgets/active-window.nix
-    ./widgets/notifications.nix
-    ./widgets/tray.nix
-    ./widgets/spacer.nix
-    ./widgets/network.nix
-    ./widgets/bluetooth.nix
-    ./widgets/volume.nix
+    ./widgets/audio-visualizer.nix
     ./widgets/battery.nix
+    ./widgets/bluetooth.nix
+    ./widgets/brightness.nix
+    ./widgets/clock.nix
+    ./widgets/network.nix
+    ./widgets/notifications.nix
     ./widgets/privacy.nix
     ./widgets/session.nix
+    ./widgets/spacer.nix
+    ./widgets/sysmon.nix
+    ./widgets/taskbar.nix
+    ./widgets/tray.nix
+    ./widgets/volume.nix
+    ./widgets/weather.nix
+    ./widgets/workspaces.nix
   ];
 
   # https://docs.noctalia.dev/noctalia/dock/
