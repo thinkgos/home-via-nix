@@ -6,6 +6,11 @@
   ...
 }:
 {
+  imports = [
+    # ./bar
+    # ./dock.nix
+  ];
+
   # https://github.com/noctalia-dev/noctalia
   # https://docs.noctalia.dev/noctalia/
   # https://nix-community.github.io/home-manager/options/home-manager/programs/noctalia.html

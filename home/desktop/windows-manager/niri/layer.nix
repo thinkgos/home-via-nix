@@ -21,7 +21,7 @@
     {
       matches = [ { namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"; } ];
       background-effect = {
-        blur = true;
+        blur = false;
       };
     }
     {
