@@ -15,7 +15,7 @@
       enable = true;
     };
     settings = {
-      mainBar = {
+      main = {
         layer = "top";
         exclusive = true;
         passthrough = true;

@@ -7,6 +7,8 @@
 }:
 {
   imports = [
+    # ./theme.nix
+    # ./lockscreen.nix
     # ./bar
     # ./dock.nix
   ];
