@@ -12,7 +12,6 @@ in
   imports = [
     # hyprland, niri
     ./${customize.desktop.window}
-    ./desktop-shell
   ];
 
   home.packages =

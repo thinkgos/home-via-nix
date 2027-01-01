@@ -7,7 +7,7 @@
 }:
 {
   imports = [
-    ./noctalia
-    ./medley
+    ./noctalia # noctalia
+    ./medley # medley 集成
   ];
 }

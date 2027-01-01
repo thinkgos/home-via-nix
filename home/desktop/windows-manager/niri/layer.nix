@@ -19,6 +19,12 @@
       };
     }
     {
+      matches = [ { namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"; } ];
+      background-effect = {
+        blur = true;
+      };
+    }
+    {
       matches = [ { namespace = "^(rofi|wofi|fuzzel)$"; } ];
       background-effect = {
         blur = true;

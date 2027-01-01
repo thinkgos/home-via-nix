@@ -6,6 +6,8 @@
 }:
 {
   imports = [
+    ./windows-manager
+    ./desktop-shell
     ./gtk.nix
     ./qt.nix
     ./stylix.nix
@@ -20,6 +22,5 @@
     ./programs/programs.nix
     ./browser/browser.nix
     ./ai/ai.nix
-    ./wm/wm.nix
   ];
 }
