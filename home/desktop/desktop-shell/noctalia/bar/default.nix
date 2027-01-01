@@ -6,11 +6,103 @@
   ...
 }:
 {
+  imports = [
+    ./widgets/clock.nix
+    ./widgets/workspaces.nix
+    ./widgets/sysmon.nix
+    ./widgets/taskbar.nix
+    ./widgets/active-window.nix
+    ./widgets/notifications.nix
+    ./widgets/tray.nix
+    ./widgets/spacer.nix
+    ./widgets/network.nix
+    ./widgets/bluetooth.nix
+    ./widgets/volume.nix
+    ./widgets/battery.nix
+    ./widgets/privacy.nix
+    ./widgets/session.nix
+  ];
+
   # https://docs.noctalia.dev/noctalia/dock/
   programs.noctalia.settings.bar = {
-    order = [ "default" ];
-    default = {
+    order = [ "main" ];
+    main = {
       enabled = false;
+      start = [
+        "workspaces"
+        "cpu"
+        "ram"
+        "disk"
+        "disk-ext"
+        "cpu-temp"
+        "taskbar"
+        "active_window"
+      ];
+      center = [
+        "clock"
+        "notifications"
+        "audio_visualizer"
+      ];
+      end = [
+        "caffeine"
+        "tray"
+        "spacer"
+        "network"
+        "bluetooth"
+        "volume"
+        "battery"
+        "brightness"
+        "privacy"
+        "session"
+      ];
+
+      # 位置和行为
+      position = "top";
+      layer = "auto";
+      auto_hide = false;
+      auto_hide_delay_ms = 600;
+      smart_auto_hide = true;
+      show_on_workspace_switch = true;
+      reserve_space = false;
+      auto_hide_reserve_space = false;
+      margin_ends = 0;
+      margin_edge = 0;
+      margin_opposite_edge = 0;
+      padding = 14;
+      widget_spacing = 8;
+
+      # 外观
+      thickness = 28;
+      background_opacity = 0.88;
+      compositor_blur = true;
+      border = "outline_variant";
+      border_width = 0.0;
+      shadow = true;
+      contact_shadow = false;
+      panel_overlap = 1;
+      radius = 12;
+      radius_top_left = 0;
+      radius_top_right = 0;
+      radius_bottom_left = 0;
+      radius_bottom_right = 0;
+      concave_edge_corners = false;
+
+      capsule = false;
+      capsule_thickness = 0.76;
+      capsule_fill = "surface_container";
+      capsule_radius = 8.0;
+      capsule_opacity = 1.0;
+      capsule_padding = 6;
+      capsule_border = "outline_variant";
+      capsule_border_width = 1.0;
+      hover_highlight = true;
+      show_tooltip = true;
+
+      # 文字和缩放
+      scale = 1.0;
+      font_scale = 1.0;
+      font_weight = 500;
+      font_family = "JetBrainsMono Nerd Font Mono";
     };
   };
 }
