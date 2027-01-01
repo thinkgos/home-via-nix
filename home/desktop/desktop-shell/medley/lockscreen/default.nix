@@ -5,7 +5,7 @@
   ...
 }:
 {
-  # 屏幕锁定
+  # 锁屏
   imports = [
     ./swaylock.nix
   ];
