@@ -6,6 +6,7 @@
 }:
 {
   imports = [
+    ./bar # 状态栏
     ./settings-center/settings-center.nix # 设置中心
     ./notification-center/notification-center.nix # 通知中心
     ./sunset/sunset.nix # 蓝光保护
@@ -16,7 +17,6 @@
     ./clipboard/clipboard.nix # 剪贴板
     ./file-manager/file-manager.nix # 文件管理器
     ./launcher/launcher.nix # 应用启动器
-    ./status-bars/status-bars.nix # 状态栏
     ./wallpaper/wallpaper.nix # 壁纸
     ./assist/assist.nix # 辅助
   ];
