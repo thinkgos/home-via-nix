@@ -7,9 +7,10 @@
 }:
 {
   imports = [
+    # ./bar
+    # ./desktop-widgets
     # ./theme.nix
     # ./lockscreen.nix
-    # ./bar
     # ./dock.nix
     # ./wallpaper.nix
   ];
