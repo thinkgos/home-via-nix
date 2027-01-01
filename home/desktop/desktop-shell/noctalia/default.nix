@@ -11,6 +11,7 @@
     # ./lockscreen.nix
     # ./bar
     # ./dock.nix
+    # ./wallpaper.nix
   ];
 
   # https://github.com/noctalia-dev/noctalia

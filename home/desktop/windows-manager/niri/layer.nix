@@ -9,7 +9,10 @@
   programs.niri.settings.layer-rules = [
     {
       # overview 壁纸
-      matches = [ { namespace = "^wpaperd.*"; } ];
+      matches = [
+        { namespace = "^wpaperd.*"; }
+        { namespace = "noctalia-backdrop"; }
+      ];
       place-within-backdrop = true;
     }
     {
