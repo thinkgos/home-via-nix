@@ -5,7 +5,7 @@
   ...
 }:
 {
-  # 蓝光保护
+  # 色温管理
   imports = [
     ./wlsunset.nix
   ];
