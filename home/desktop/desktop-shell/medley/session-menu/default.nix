@@ -8,6 +8,5 @@
   # 会话目录
   imports = [
     ./wlogout/wlogout.nix
-    ./wleave/wleave.nix
   ];
 }
