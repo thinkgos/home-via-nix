@@ -16,12 +16,14 @@
     ./widgets/network.nix
     ./widgets/notifications.nix
     ./widgets/privacy.nix
+    ./widgets/screenshot.nix
     ./widgets/session.nix
     ./widgets/spacer.nix
     ./widgets/sysmon.nix
     ./widgets/taskbar.nix
     ./widgets/tray.nix
     ./widgets/volume.nix
+    ./widgets/wallpaper.nix
     ./widgets/weather.nix
     ./widgets/workspaces.nix
   ];
@@ -65,6 +67,9 @@
         "caffeine"
         "spacer"
         "clipboard"
+        "screenshot"
+        "wallpaper"
+        "color_picker"
         "spacer"
         "tray"
         "spacer"

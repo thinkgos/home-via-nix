@@ -54,7 +54,7 @@
     show_instance_count = true;
     show_dots = true;
 
-    launcher_position = "none";
+    launcher_position = "start";
     launcher_icon = "grid-dots";
     launcher_custom_image = "";
     launcher_custom_image_colorize = false;

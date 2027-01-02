@@ -14,6 +14,7 @@
     ./theme.nix
     ./lockscreen.nix
     ./osd.nix
+    ./screenshot.nix
     ./dock.nix
     ./wallpaper.nix
   ];
