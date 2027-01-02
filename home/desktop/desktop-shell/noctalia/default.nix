@@ -8,7 +8,8 @@
 {
   imports = [
     ./bar
-    ./desktop-widgets # d
+    ./desktop-widgets
+    ./services
     ./theme.nix
     ./lockscreen.nix
     ./dock.nix

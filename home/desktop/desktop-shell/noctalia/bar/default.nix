@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  customize,
   ...
 }:
 {
@@ -47,6 +46,7 @@
       widget_spacing = 8;
       start = [
         "workspaces"
+        "weather"
         "cpu"
         "ram"
         "disk"

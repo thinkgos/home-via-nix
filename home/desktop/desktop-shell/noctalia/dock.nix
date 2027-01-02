@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  customize,
   ...
 }:
 {
@@ -59,6 +58,5 @@
     launcher_icon = "grid-dots";
     launcher_custom_image = "";
     launcher_custom_image_colorize = false;
-
   };
 }
