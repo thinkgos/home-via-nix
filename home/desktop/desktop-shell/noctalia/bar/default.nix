@@ -11,6 +11,7 @@
     ./widgets/battery.nix
     ./widgets/bluetooth.nix
     ./widgets/brightness.nix
+    ./widgets/clipboard.nix
     ./widgets/clock.nix
     ./widgets/network.nix
     ./widgets/notifications.nix
@@ -62,6 +63,9 @@
       ];
       end = [
         "caffeine"
+        "spacer"
+        "clipboard"
+        "spacer"
         "tray"
         "spacer"
         "network"

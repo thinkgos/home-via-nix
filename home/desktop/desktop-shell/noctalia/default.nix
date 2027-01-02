@@ -10,6 +10,7 @@
     ./bar
     ./desktop-widgets
     ./services
+    ./clipboard.nix
     ./theme.nix
     ./lockscreen.nix
     ./osd.nix
