@@ -13,6 +13,8 @@
     ./widgets/brightness.nix
     ./widgets/clipboard.nix
     ./widgets/clock.nix
+    ./widgets/color-picker.nix
+    ./widgets/media.nix
     ./widgets/network.nix
     ./widgets/notifications.nix
     ./widgets/privacy.nix
@@ -62,6 +64,7 @@
         "clock"
         "notifications"
         "audio_visualizer"
+        "media"
       ];
       end = [
         "caffeine"
