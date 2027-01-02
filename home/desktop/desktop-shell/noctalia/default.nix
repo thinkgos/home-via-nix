@@ -8,18 +8,13 @@
 {
   imports = [
     ./bar
+    ./desktop
     ./desktop-widgets
     ./services
-    ./clipboard.nix
-    ./theme.nix
-    ./lockscreen.nix
-    ./osd.nix
-    ./screenshot.nix
     ./dock.nix
-    ./hot-corners.nix
-    ./session-menu.nix
-    ./wallpaper.nix
-    ./window-switcher.nix
+    ./lockscreen.nix
+    ./panel.nix
+    ./theme.nix
   ];
 
   # https://github.com/noctalia-dev/noctalia

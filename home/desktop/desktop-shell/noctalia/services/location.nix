@@ -5,12 +5,6 @@
   ...
 }:
 {
-  imports = [
-    ./brightness.nix
-    ./nightlight.nix
-    ./weather.nix
-  ];
-
   # 地理位置
   # https://docs.noctalia.dev/noctalia/services/location/
   programs.noctalia.settings.location = {
