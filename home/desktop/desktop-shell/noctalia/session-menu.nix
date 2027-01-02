@@ -8,7 +8,7 @@
   # https://docs.noctalia.dev/noctalia/desktop/session-menu/
   programs.noctalia.settings.shell.session = {
     grid = true;
-    grid_columns = 6;
+    grid_columns = 3;
     show_shortcuts = true;
     actions = [
       {

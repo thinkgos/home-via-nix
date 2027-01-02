@@ -16,8 +16,10 @@
     ./osd.nix
     ./screenshot.nix
     ./dock.nix
+    ./hot-corners.nix
     ./session-menu.nix
     ./wallpaper.nix
+    ./window-switcher.nix
   ];
 
   # https://github.com/noctalia-dev/noctalia
