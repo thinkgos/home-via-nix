@@ -12,6 +12,7 @@
     ./services
     ./theme.nix
     ./lockscreen.nix
+    ./osd.nix
     ./dock.nix
     ./wallpaper.nix
   ];

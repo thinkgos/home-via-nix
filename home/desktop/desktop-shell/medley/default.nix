@@ -9,7 +9,8 @@
     ./assist/assist.nix # 辅助
     ./bar # 状态栏
     ./services
-    ./polkit-agent/polkit-agent.nix # 身份验证代理
+    ./osd
+    ./polkit # 身份验证
     ./lockscreen # 锁屏
     ./logout/logout.nix # 登出配置
     ./clipboard/clipboard.nix # 剪贴板
