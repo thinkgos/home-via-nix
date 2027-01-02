@@ -5,8 +5,8 @@
   ...
 }:
 {
-  # https://docs.noctalia.dev/noctalia/batttery/
-  programs.noctalia.settings.widget.batttery = {
+  # https://docs.noctalia.dev/noctalia/battery/
+  programs.noctalia.settings.widget.battery = {
     type = "battery";
     device = "auto";
     display_mode = "graphic";

@@ -7,12 +7,12 @@
 }:
 {
   imports = [
-    # ./bar
-    # ./desktop-widgets
-    # ./theme.nix
-    # ./lockscreen.nix
-    # ./dock.nix
-    # ./wallpaper.nix
+    ./bar
+    ./desktop-widgets # d
+    ./theme.nix
+    ./lockscreen.nix
+    ./dock.nix
+    ./wallpaper.nix
   ];
 
   # https://github.com/noctalia-dev/noctalia
@@ -24,6 +24,7 @@
     checkConfig = true;
     customPalettes = { };
     # https://docs.noctalia.dev/noctalia/configuration/
-    settings = { };
+    settings = {
+    };
   };
 }

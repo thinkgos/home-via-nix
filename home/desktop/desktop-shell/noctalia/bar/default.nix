@@ -30,7 +30,21 @@
   programs.noctalia.settings.bar = {
     order = [ "main" ];
     main = {
-      enabled = false;
+      # 位置和行为
+      enabled = true;
+      position = "top";
+      layer = "auto";
+      auto_hide = true;
+      auto_hide_delay_ms = 600;
+      smart_auto_hide = true;
+      show_on_workspace_switch = true;
+      reserve_space = false;
+      auto_hide_reserve_space = false;
+      margin_ends = 0;
+      margin_edge = 0;
+      margin_opposite_edge = 0;
+      padding = 8;
+      widget_spacing = 8;
       start = [
         "workspaces"
         "cpu"
@@ -58,22 +72,6 @@
         "privacy"
         "session"
       ];
-
-      # 位置和行为
-      position = "top";
-      layer = "auto";
-      auto_hide = false;
-      auto_hide_delay_ms = 600;
-      smart_auto_hide = true;
-      show_on_workspace_switch = true;
-      reserve_space = false;
-      auto_hide_reserve_space = false;
-      margin_ends = 0;
-      margin_edge = 0;
-      margin_opposite_edge = 0;
-      padding = 14;
-      widget_spacing = 8;
-
       # 外观
       thickness = 28;
       background_opacity = 0.88;

@@ -12,8 +12,8 @@
     box_width = 288.0;
     cx = 180.0;
     cy = 560.0;
-    placement_height = 1080.0;
-    placement_width = 1920.0;
+    # placement_height = 1080.0;
+    # placement_width = 1920.0;
     rotation = 0.0;
     settings = {
       background_opacity = 0.85;

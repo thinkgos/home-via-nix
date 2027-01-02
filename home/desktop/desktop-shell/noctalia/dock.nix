@@ -10,7 +10,7 @@
   programs.noctalia.settings.dock = {
     enabled = true;
     pinned = [
-      "com.google.Chrome"
+      "google-chrome"
       "dev.zed.Zed"
       "code"
     ];
