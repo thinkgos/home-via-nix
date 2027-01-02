@@ -10,6 +10,8 @@
     glyph = "screenshot";
     custom_image = "";
     custom_image_colorize = false;
-    action.left = "screenshot-fullscreen";
+    actions = {
+      left = "screenshot-region";
+    };
   };
 }

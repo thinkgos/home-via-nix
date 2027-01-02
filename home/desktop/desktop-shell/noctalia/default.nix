@@ -16,6 +16,7 @@
     ./osd.nix
     ./screenshot.nix
     ./dock.nix
+    ./session-menu.nix
     ./wallpaper.nix
   ];
 
