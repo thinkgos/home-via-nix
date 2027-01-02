@@ -6,11 +6,14 @@
 }:
 {
   imports = [
+    ./audio.nix
+    ./battery.nix
     ./bluetooth.nix
     ./brightness.nix
+    ./calendar.nix
+    ./idle.nix
     ./location.nix
     ./nightlight.nix
-    ./idle.nix
     ./notification.nix
     ./sysmon.nix
     ./weather.nix

@@ -22,7 +22,7 @@
     ./ai/ai.nix
   ]
   ++ (lib.optionals (customize.desktop != null)) [
-    ./desktop/desktop.nix
+    ./desktop
   ];
 
   # Home Manager needs a bit of information about you and the paths it should
