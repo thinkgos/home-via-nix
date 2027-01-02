@@ -9,5 +9,6 @@
     ./bluetooth.nix
     ./location
     ./notification.nix
+    ./sysmon.nix
   ];
 }
